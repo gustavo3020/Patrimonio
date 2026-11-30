@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using Patrimonio.Domain.Exceptions;
+using Patrimonio.Domain.ValueObjects;
 using Patrimonio.Financas.Application.Cartoes.Commands.Abstractions;
 using Patrimonio.Financas.Application.Cartoes.Mappers;
 using Patrimonio.Financas.Application.Cartoes.Queries.Abstractions;
@@ -6,8 +8,6 @@ using Patrimonio.Financas.Application.Movimentacoes.Commands.Abstractions;
 using Patrimonio.Financas.Contracts.Cartoes.Dtos;
 using Patrimonio.Financas.Contracts.Cartoes.Services;
 using Patrimonio.Financas.Domain.Cartoes.Entities;
-using Patrimonio.Financas.Domain.Common.ValueObjects;
-using Patrimonio.Financas.Domain.Exceptions;
 using Patrimonio.Financas.Domain.Movimentacoes.Entities;
 using Patrimonio.Financas.SharedKernel.Movimentacoes.Enums;
 

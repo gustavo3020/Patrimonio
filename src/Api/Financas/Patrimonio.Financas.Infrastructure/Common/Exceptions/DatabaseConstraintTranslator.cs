@@ -1,5 +1,5 @@
 ﻿using Npgsql;
-using Patrimonio.Financas.Domain.Exceptions;
+using Patrimonio.Domain.Exceptions;
 
 namespace Patrimonio.Financas.Infrastructure.Common.Exceptions;
 

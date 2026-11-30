@@ -1,12 +1,12 @@
 ﻿using Microsoft.Extensions.Logging;
+using Patrimonio.Domain.Exceptions;
+using Patrimonio.Domain.ValueObjects;
 using Patrimonio.Financas.Application.Categorias.Commands.Abstractions;
 using Patrimonio.Financas.Application.Categorias.Mappers;
 using Patrimonio.Financas.Application.Categorias.Queries.Abstractions;
 using Patrimonio.Financas.Contracts.Categorias.Dtos;
 using Patrimonio.Financas.Contracts.Categorias.Services;
 using Patrimonio.Financas.Domain.Categorias.Entities;
-using Patrimonio.Financas.Domain.Common.ValueObjects;
-using Patrimonio.Financas.Domain.Exceptions;
 
 namespace Patrimonio.Financas.Application.Categorias.Commands.Services;
 

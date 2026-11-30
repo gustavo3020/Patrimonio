@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-	<InternalsVisibleTo Include="Patrimonio.Financas.Tests" />
+	<InternalsVisibleTo Include="Patrimonio.Tests" />
 	<InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
 	<InternalsVisibleTo Include="Patrimonio.Financas.Migrator" />
   </ItemGroup>
