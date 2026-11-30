@@ -1,7 +1,7 @@
 ﻿using Patrimonio.Domain.Entities;
 using Patrimonio.Domain.ValueObjects;
 
-namespace Patrimonio.Investimentos.Domain.RendaVariavel.Entities;
+namespace Patrimonio.Investimentos.Domain.Opcoes.Entities;
 
 /// <summary>
 /// Representa um ativo financeiro, como uma ação, utilizado para registrar investimentos em renda variável.

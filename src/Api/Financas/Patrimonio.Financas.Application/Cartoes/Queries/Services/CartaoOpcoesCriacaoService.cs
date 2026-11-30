@@ -1,7 +1,7 @@
-﻿using Patrimonio.Financas.Application.Instituicoes.Lookups.Abstractions;
+﻿using Patrimonio.Contracts.Dtos;
+using Patrimonio.Financas.Application.Instituicoes.Lookups.Abstractions;
 using Patrimonio.Financas.Contracts.Cartoes.Dtos;
 using Patrimonio.Financas.Contracts.Cartoes.Services;
-using Patrimonio.Financas.Contracts.Common.Dtos;
 
 namespace Patrimonio.Financas.Application.Cartoes.Queries.Services;
 

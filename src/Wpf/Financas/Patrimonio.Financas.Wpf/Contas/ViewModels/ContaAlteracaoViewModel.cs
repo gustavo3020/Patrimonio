@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Patrimonio.Financas.Contracts.Common.Dtos;
+using Patrimonio.Contracts.Dtos;
 using Patrimonio.Financas.Contracts.Contas.Dtos;
 using Patrimonio.Financas.Wpf.Common.Exceptions;
 using Patrimonio.Financas.Wpf.Common.ViewModels;

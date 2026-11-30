@@ -1,4 +1,4 @@
-﻿namespace Patrimonio.Financas.Contracts.Common.Dtos;
+﻿namespace Patrimonio.Contracts.Dtos;
 
 /// <summary>
 /// Representa uma opção de referência para um registro.

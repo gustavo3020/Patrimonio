@@ -1,4 +1,4 @@
-﻿namespace Patrimonio.Financas.Contracts.Common.Dtos;
+﻿namespace Patrimonio.Contracts.Dtos;
 
 /// <summary>
 /// Representa os dados comuns a todos os DTOs de leitura,

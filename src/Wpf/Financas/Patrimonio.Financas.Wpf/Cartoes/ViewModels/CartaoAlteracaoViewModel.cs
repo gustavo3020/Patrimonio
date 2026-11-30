@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Patrimonio.Contracts.Dtos;
 using Patrimonio.Financas.Contracts.Cartoes.Dtos;
-using Patrimonio.Financas.Contracts.Common.Dtos;
 using Patrimonio.Financas.SharedKernel.Cartoes.Enums;
 using Patrimonio.Financas.Wpf.Cartoes.HttpClients;
 using Patrimonio.Financas.Wpf.Common.Exceptions;

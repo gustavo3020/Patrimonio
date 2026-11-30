@@ -1,5 +1,5 @@
-﻿using Patrimonio.Financas.Application.Instituicoes.Lookups.Abstractions;
-using Patrimonio.Financas.Contracts.Common.Dtos;
+﻿using Patrimonio.Contracts.Dtos;
+using Patrimonio.Financas.Application.Instituicoes.Lookups.Abstractions;
 using Patrimonio.Financas.Contracts.Contas.Dtos;
 using Patrimonio.Financas.Contracts.Contas.Services;
 

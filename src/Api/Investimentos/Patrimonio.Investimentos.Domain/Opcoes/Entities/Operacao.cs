@@ -1,7 +1,7 @@
 ﻿using Patrimonio.Domain.Entities;
 using Patrimonio.Investimentos.SharedKernel.Opcoes.Enums;
 
-namespace Patrimonio.Investimentos.Domain.RendaVariavel.Entities;
+namespace Patrimonio.Investimentos.Domain.Opcoes.Entities;
 
 public sealed class Operacao : EntidadeBase
 {

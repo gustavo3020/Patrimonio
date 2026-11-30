@@ -1,6 +1,6 @@
 ﻿using FluentAssertions;
 using Patrimonio.Domain.ValueObjects;
-using Patrimonio.Investimentos.Domain.RendaVariavel.Entities;
+using Patrimonio.Investimentos.Domain.Opcoes.Entities;
 
 namespace Patrimonio.Tests.Unit.Investimentos.RendaVariavel.Domain.Entities;
 

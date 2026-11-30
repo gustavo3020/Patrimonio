@@ -1,6 +1,6 @@
 ﻿using Patrimonio.Domain.Entities;
 
-namespace Patrimonio.Investimentos.Domain.RendaVariavel.Entities;
+namespace Patrimonio.Investimentos.Domain.Opcoes.Entities;
 
 /// <summary>
 /// Representa uma estratégia de opções de um ativo.

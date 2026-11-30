@@ -1,5 +1,5 @@
 ﻿using FluentAssertions;
-using Patrimonio.Investimentos.Domain.RendaVariavel.Entities;
+using Patrimonio.Investimentos.Domain.Opcoes.Entities;
 using Patrimonio.Investimentos.SharedKernel.Opcoes.Enums;
 
 namespace Patrimonio.Tests.Unit.Investimentos.RendaVariavel.Domain.Entities;
