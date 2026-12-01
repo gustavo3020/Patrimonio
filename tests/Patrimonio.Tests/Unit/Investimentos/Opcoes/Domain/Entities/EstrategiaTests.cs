@@ -1,7 +1,7 @@
 ﻿using FluentAssertions;
 using Patrimonio.Investimentos.Domain.Opcoes.Entities;
 
-namespace Patrimonio.Tests.Unit.Investimentos.RendaVariavel.Domain.Entities;
+namespace Patrimonio.Tests.Unit.Investimentos.Opcoes.Domain.Entities;
 
 public sealed class EstrategiaTests
 {

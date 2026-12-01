@@ -28,7 +28,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Financas\Patrimonio.Financas.Api\Patrimonio.Financas.Api.csproj" />
-    <ProjectReference Include="..\..\Investimentos\Patrimonio.Investimentos.Domain\Patrimonio.Investimentos.Domain.csproj" />
+    <ProjectReference Include="..\..\Investimentos\Patrimonio.Investimentos.Api\Patrimonio.Investimentos.Api.csproj" />
   </ItemGroup>
 
 </Project>

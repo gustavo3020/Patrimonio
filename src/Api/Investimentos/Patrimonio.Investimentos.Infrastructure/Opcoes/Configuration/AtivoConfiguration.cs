@@ -30,12 +30,14 @@ internal sealed class AtivoConfiguration : IEntityTypeConfiguration<Ativo>
                 .IsUnique();
         });
 
-        builder.ComplexProperty(a => a.Ticker, ticker =>
+        builder.OwnsOne(a => a.Ticker, ticker =>
         {
-            ticker.Property(d => d.Valor)
-                     .HasColumnName("Ticker")
-                     .HasMaxLength(10)
-                     .IsRequired();
+            ticker.Property(t => t.Valor)
+                  .HasColumnName("Ticker")
+                  .HasMaxLength(10);
+
+            ticker.HasIndex(t => t.Valor)
+                  .IsUnique();
         });
     }
 }

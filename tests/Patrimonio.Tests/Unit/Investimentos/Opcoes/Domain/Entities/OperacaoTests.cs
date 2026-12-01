@@ -3,7 +3,7 @@ using Patrimonio.Domain.ValueObjects;
 using Patrimonio.Investimentos.Domain.Opcoes.Entities;
 using Patrimonio.Investimentos.SharedKernel.Opcoes.Enums;
 
-namespace Patrimonio.Tests.Unit.Investimentos.RendaVariavel.Domain.Entities;
+namespace Patrimonio.Tests.Unit.Investimentos.Opcoes.Domain.Entities;
 
 public sealed class OperacaoTests
 {

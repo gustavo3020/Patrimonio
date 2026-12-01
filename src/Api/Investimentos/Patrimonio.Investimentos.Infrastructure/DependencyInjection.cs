@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Patrimonio.Domain.Exceptions;
+using Patrimonio.Infrastructure.Exceptions;
 using Patrimonio.Infrastructure.Persistence.Interceptors;
 using Patrimonio.Investimentos.Infrastructure.Opcoes;
 using Patrimonio.Investimentos.Infrastructure.Persistence;
@@ -26,6 +27,10 @@ public static class DependencyInjection
 
         if (string.IsNullOrWhiteSpace(connectionString))
             throw new ConfiguracaoInvalidaException("Connection string 'DatabaseConnectionString' não configurada.");
+
+        // Serviços compartilhados
+        services.AddScoped<DatabaseConstraintTranslator>();
+        services.AddScoped<DatabaseExceptionInterceptor>();
 
         // DbContext
         services.AddDbContext<InvestimentosDbContext>((serviceProvider, options) =>

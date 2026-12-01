@@ -10,7 +10,8 @@ internal sealed class OperacaoConstraintTranslator : IConstraintTranslator
 {
     private static readonly Dictionary<string, string> Messages = new()
     {
-        // Chaves devem ser adicionadas aqui
+        // Chaves estrangeiras
+        ["FK_Operacoes_Estrategias_EstrategiaId"] = "Não é possível excluir a estratégia pois existem operações vinculadas.",
     };
 
     /// <inheritdoc/>
