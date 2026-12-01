@@ -1,7 +1,7 @@
 ﻿using Patrimonio.Financas.Application.Cartoes.Commands.Abstractions;
 using Patrimonio.Financas.Domain.Cartoes.Entities;
-using Patrimonio.Financas.Infrastructure.Common.Commands;
 using Patrimonio.Financas.Infrastructure.Persistence;
+using Patrimonio.Infrastructure.Commands;
 
 namespace Patrimonio.Financas.Infrastructure.Cartoes.Commands;
 

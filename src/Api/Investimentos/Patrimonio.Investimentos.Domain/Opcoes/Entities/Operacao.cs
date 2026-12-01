@@ -1,4 +1,5 @@
 ﻿using Patrimonio.Domain.Entities;
+using Patrimonio.Domain.ValueObjects;
 using Patrimonio.Investimentos.SharedKernel.Opcoes.Enums;
 
 namespace Patrimonio.Investimentos.Domain.Opcoes.Entities;
@@ -12,14 +13,14 @@ public sealed class Operacao : EntidadeBase
         TipoNegociacao tipoNegociacao,
         string opcao,
         DateOnly vencimento,
-        decimal strike,
+        Dinheiro strike,
         int quantidade,
-        decimal preco,
-        decimal liquidacao,
-        decimal registro,
-        decimal emolumentos,
-        decimal corretagem,
-        decimal iss)
+        Dinheiro preco,
+        Dinheiro liquidacao,
+        Dinheiro registro,
+        Dinheiro emolumentos,
+        Dinheiro corretagem,
+        Dinheiro iss)
     {
         EstrategiaId = estrategiaId;
         Data = data;
@@ -41,22 +42,25 @@ public sealed class Operacao : EntidadeBase
     {
     }
 
-    public int EstrategiaId { get; private set; }
+    // Dados próprios
     public DateOnly Data { get; private set; }
     public TipoOpcao TipoOpcao { get; private set; }
     public TipoNegociacao TipoNegociacao { get; private set; }
     public string Opcao { get; private set; }
     public DateOnly Vencimento { get; private set; }
-    public decimal Strike { get; private set; }
+    public Dinheiro Strike { get; private set; }
     public int Quantidade { get; private set; }
-    public decimal Preco { get; private set; }
-    public decimal Liquidacao { get; private set; }
-    public decimal Registro { get; private set; }
-    public decimal Emolumentos { get; private set; }
-    public decimal Corretagem { get; private set; }
-    public decimal Iss { get; private set; }
+    public Dinheiro Preco { get; private set; }
+    public Dinheiro Liquidacao { get; private set; }
+    public Dinheiro Registro { get; private set; }
+    public Dinheiro Emolumentos { get; private set; }
+    public Dinheiro Corretagem { get; private set; }
+    public Dinheiro Iss { get; private set; }
     public DateOnly? Encerramento { get; private set; }
     public bool? Exercido { get; private set; }
+
+    // Relacionamentos
+    public int EstrategiaId { get; private set; }
 
     /// <summary>
     /// Cria uma nova instância da entidade Operacao.
@@ -83,14 +87,14 @@ public sealed class Operacao : EntidadeBase
         TipoNegociacao tipoNegociacao,
         string opcao,
         DateOnly vencimento,
-        decimal strike,
+        Dinheiro strike,
         int quantidade,
-        decimal preco,
-        decimal liquidacao,
-        decimal registro,
-        decimal emolumentos,
-        decimal corretagem,
-        decimal iss)
+        Dinheiro preco,
+        Dinheiro liquidacao,
+        Dinheiro registro,
+        Dinheiro emolumentos,
+        Dinheiro corretagem,
+        Dinheiro iss)
     {
         return new Operacao(
             estrategiaId,
@@ -133,14 +137,14 @@ public sealed class Operacao : EntidadeBase
         TipoNegociacao tipoNegociacao,
         string opcao,
         DateOnly vencimento,
-        decimal strike,
+        Dinheiro strike,
         int quantidade,
-        decimal preco,
-        decimal liquidacao,
-        decimal registro,
-        decimal emolumentos,
-        decimal corretagem,
-        decimal iss,
+        Dinheiro preco,
+        Dinheiro liquidacao,
+        Dinheiro registro,
+        Dinheiro emolumentos,
+        Dinheiro corretagem,
+        Dinheiro iss,
         DateOnly? encerramento,
         bool? exercido)
     {

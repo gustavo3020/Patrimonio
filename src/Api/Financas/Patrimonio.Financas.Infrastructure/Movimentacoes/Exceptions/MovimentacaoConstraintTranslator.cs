@@ -1,4 +1,4 @@
-﻿using Patrimonio.Financas.Infrastructure.Common.Exceptions;
+﻿using Patrimonio.Infrastructure.Exceptions;
 
 namespace Patrimonio.Financas.Infrastructure.Movimentacoes.Exceptions;
 

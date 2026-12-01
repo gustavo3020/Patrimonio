@@ -1,16 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Npgsql;
-using Patrimonio.Financas.Infrastructure.Common.Exceptions;
+using Patrimonio.Infrastructure.Exceptions;
 
-namespace Patrimonio.Financas.Infrastructure.Persistence.Interceptors;
+namespace Patrimonio.Infrastructure.Persistence.Interceptors;
 
 /// <summary>
 /// Intercepta falhas ocorridas durante a persistência de alterações no banco de dados
 /// e traduz exceções específicas do PostgreSQL para exceções conhecidas da aplicação.
 /// </summary>
 /// <param name="translator">Tradutor de exceções provenientes do banco de dados.</param>
-internal sealed class DatabaseExceptionInterceptor(
+public sealed class DatabaseExceptionInterceptor(
     DatabaseConstraintTranslator translator) : SaveChangesInterceptor
 {
     /// <inheritdoc/>

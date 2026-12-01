@@ -25,7 +25,7 @@ internal sealed class AtivoCommandService(
 
         var entidade = Ativo.Criar(
             new Nome(dto.Nome),
-            new Nome(dto.Ticker));
+            new Descricao(dto.Ticker));
 
         commandRepository.Adicionar(entidade);
 
@@ -46,7 +46,7 @@ internal sealed class AtivoCommandService(
 
         entidade.Alterar(
             new Nome(dto.Nome),
-            new Nome(dto.Ticker));
+            new Descricao(dto.Ticker));
 
         await commandRepository.SalvarAsync(cancellationToken);
     }

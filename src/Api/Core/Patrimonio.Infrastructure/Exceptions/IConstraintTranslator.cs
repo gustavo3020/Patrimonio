@@ -1,9 +1,9 @@
-﻿namespace Patrimonio.Financas.Infrastructure.Common.Exceptions;
+﻿namespace Patrimonio.Infrastructure.Exceptions;
 
 /// <summary>
 /// Define o contrato para tradutores de constraints do banco de dados.
 /// </summary>
-internal interface IConstraintTranslator
+public interface IConstraintTranslator
 {
     /// <summary>
     /// Tenta traduzir uma constraint do banco de dados para uma mensagem compreensível pela aplicação.

@@ -11,7 +11,7 @@ public sealed class AtivoTests
     {
         // Arrange
         var nome = new Nome("Ativo Teste");
-        var ticker = new Nome("ATVO3");
+        var ticker = new Descricao("ATVO3");
 
         // Act
         var ativo = Ativo.Criar(nome, ticker);
@@ -27,8 +27,8 @@ public sealed class AtivoTests
         // Arrange
         var nome = new Nome("Ativo Teste");
         var novoNome = new Nome("Ativo Alterado");
-        var ticker = new Nome("ATVO3");
-        var novoTicker = new Nome("ATVO4");
+        var ticker = new Descricao("ATVO3");
+        var novoTicker = new Descricao("ATVO4");
 
         var ativo = Ativo.Criar(nome, ticker);
 

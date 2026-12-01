@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Patrimonio.Domain.Exceptions;
+using Patrimonio.Domain.ValueObjects;
 using Patrimonio.Investimentos.Application.Opcoes.Commands.Abstractions;
 using Patrimonio.Investimentos.Application.Opcoes.Mappers;
 using Patrimonio.Investimentos.Application.Opcoes.Queries.Abstractions;
@@ -29,14 +30,14 @@ internal sealed class OperacaoCommandService(
             dto.TipoNegociacao,
             dto.Opcao,
             dto.Vencimento,
-            dto.Strike,
+            new Dinheiro(dto.Strike),
             dto.Quantidade,
-            dto.Preco,
-            dto.Liquidacao,
-            dto.Registro,
-            dto.Emolumentos,
-            dto.Corretagem,
-            dto.Iss);
+            new Dinheiro(dto.Preco),
+            new Dinheiro(dto.Liquidacao),
+            new Dinheiro(dto.Registro),
+            new Dinheiro(dto.Emolumentos),
+            new Dinheiro(dto.Corretagem),
+            new Dinheiro(dto.Iss));
 
         commandRepository.Adicionar(entidade);
 
@@ -61,14 +62,14 @@ internal sealed class OperacaoCommandService(
             dto.TipoNegociacao,
             dto.Opcao,
             dto.Vencimento,
-            dto.Strike,
+            new Dinheiro(dto.Strike),
             dto.Quantidade,
-            dto.Preco,
-            dto.Liquidacao,
-            dto.Registro,
-            dto.Emolumentos,
-            dto.Corretagem,
-            dto.Iss,
+            new Dinheiro(dto.Preco),
+            new Dinheiro(dto.Liquidacao),
+            new Dinheiro(dto.Registro),
+            new Dinheiro(dto.Emolumentos),
+            new Dinheiro(dto.Corretagem),
+            new Dinheiro(dto.Iss),
             dto.Encerramento,
             dto.Exercido);
 

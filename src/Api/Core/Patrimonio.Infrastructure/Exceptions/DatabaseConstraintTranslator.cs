@@ -1,14 +1,14 @@
 ﻿using Npgsql;
 using Patrimonio.Domain.Exceptions;
 
-namespace Patrimonio.Financas.Infrastructure.Common.Exceptions;
+namespace Patrimonio.Infrastructure.Exceptions;
 
 /// <summary>
 /// Traduz exceções de persistência do banco de dados para exceções compreensíveis pela aplicação,
 /// utilizando os tradutores de constraints registrados na infraestrutura.
 /// </summary>
 /// <param name="tradutores">Tradutores de constraints registrados pelas funcionalidades.</param>
-internal sealed class DatabaseConstraintTranslator(IEnumerable<IConstraintTranslator> tradutores)
+public sealed class DatabaseConstraintTranslator(IEnumerable<IConstraintTranslator> tradutores)
 {
     /// <summary>
     /// Traduz uma exceção do PostgreSQL utilizando os tradutores de constraints disponíveis.

@@ -10,7 +10,7 @@ public sealed class Ativo : EntidadeBase
 {
     private Ativo(
         Nome nome,
-        Nome ticker)
+        Descricao ticker)
     {
         Nome = nome;
         Ticker = ticker;
@@ -21,7 +21,7 @@ public sealed class Ativo : EntidadeBase
     }
 
     public Nome Nome { get; private set; }
-    public Nome Ticker { get; private set; }
+    public Descricao Ticker { get; private set; }
 
     /// <summary>
     /// Cria uma nova instância de Ativo com os dados fornecidos.
@@ -31,7 +31,7 @@ public sealed class Ativo : EntidadeBase
     /// <returns>A nova instância de Ativo.</returns>
     public static Ativo Criar(
         Nome nome,
-        Nome ticker)
+        Descricao ticker)
     {
         return new Ativo(nome, ticker);
     }
@@ -43,7 +43,7 @@ public sealed class Ativo : EntidadeBase
     /// <param name="ticker">O novo ticker do ativo.</param>
     public void Alterar(
         Nome nome,
-        Nome ticker)
+        Descricao ticker)
     {
         Nome = nome;
         Ticker = ticker;

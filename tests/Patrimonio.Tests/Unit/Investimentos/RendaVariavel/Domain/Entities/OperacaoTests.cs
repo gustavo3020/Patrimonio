@@ -1,4 +1,5 @@
 ﻿using FluentAssertions;
+using Patrimonio.Domain.ValueObjects;
 using Patrimonio.Investimentos.Domain.Opcoes.Entities;
 using Patrimonio.Investimentos.SharedKernel.Opcoes.Enums;
 
@@ -16,14 +17,14 @@ public sealed class OperacaoTests
         var tipoNegociacao = TipoNegociacao.Compra;
         var opcao = "OPCAO";
         var vencimento = DateOnly.FromDateTime(DateTime.Today.AddDays(30));
-        var strike = 50m;
+        var strike = new Dinheiro(50m);
         var quantidade = 100;
-        var preco = 2m;
-        var liquidacao = 0.02m;
-        var registro = 0.05m;
-        var emolumentos = 0.02m;
-        var corretagem = 4m;
-        var iss = 0.5m;
+        var preco = new Dinheiro(2m);
+        var liquidacao = new Dinheiro(0.02m);
+        var registro = new Dinheiro(0.05m);
+        var emolumentos = new Dinheiro(0.02m);
+        var corretagem = new Dinheiro(4m);
+        var iss = new Dinheiro(0.5m);
 
         // Act
         var operacao = Operacao.Criar(
@@ -71,14 +72,28 @@ public sealed class OperacaoTests
         var tipoNegociacao = TipoNegociacao.Compra;
         var opcao = "OPCAO";
         var vencimento = DateOnly.FromDateTime(DateTime.Today.AddDays(30));
-        var strike = 50m;
+        var strike = new Dinheiro(50m);
         var quantidade = 100;
-        var preco = 2m;
-        var liquidacao = 0.02m;
-        var registro = 0.05m;
-        var emolumentos = 0.02m;
-        var corretagem = 4m;
-        var iss = 0.5m;
+        var preco = new Dinheiro(2m);
+        var liquidacao = new Dinheiro(0.02m);
+        var registro = new Dinheiro(0.05m);
+        var emolumentos = new Dinheiro(0.02m);
+        var corretagem = new Dinheiro(4m);
+        var iss = new Dinheiro(0.5m);
+
+        var dataAlteracao = data.AddDays(1);
+        var tipoOpcaoAlteracao = TipoOpcao.Put;
+        var tipoNegociacaoAlteracao = TipoNegociacao.Venda;
+        var opcaoAlteracao = "OPCAO2";
+        var vencimentoAlteracao = vencimento.AddDays(10);
+        var strikeAlteracao = new Dinheiro(55m);
+        var quantidadeAlteracao = quantidade + 100;
+        var precoAlteracao = new Dinheiro(4m);
+        var liquidacaoAlteracao = new Dinheiro(0.04m);
+        var registroAlteracao = new Dinheiro(0.10m);
+        var emolumentosAlteracao = new Dinheiro(0.04m);
+        var corretagemAlteracao = new Dinheiro(8m);
+        var issAlteracao = new Dinheiro(1m);
 
         var operacao = Operacao.Criar(
             estrategiaId,
@@ -98,37 +113,37 @@ public sealed class OperacaoTests
 
         // Act
         operacao.Alterar(
-            data.AddDays(1),
-            TipoOpcao.Put,
-            TipoNegociacao.Venda,
-            "OPCAO2",
-            vencimento.AddDays(10),
-            strike + 5m,
-            quantidade + 100,
-            preco + 1m,
-            liquidacao + 0.01m,
-            registro + 0.02m,
-            emolumentos + 0.01m,
-            corretagem + 2m,
-            iss + 0.1m,
+            dataAlteracao,
+            tipoOpcaoAlteracao,
+            tipoNegociacaoAlteracao,
+            opcaoAlteracao,
+            vencimentoAlteracao,
+            strikeAlteracao,
+            quantidadeAlteracao,
+            precoAlteracao,
+            liquidacaoAlteracao,
+            registroAlteracao,
+            emolumentosAlteracao,
+            corretagemAlteracao,
+            issAlteracao,
             DateOnly.FromDateTime(DateTime.Today.AddDays(40)),
             true);
 
         // Assert
         operacao.EstrategiaId.Should().Be(estrategiaId);
-        operacao.Data.Should().Be(data.AddDays(1));
-        operacao.TipoOpcao.Should().Be(TipoOpcao.Put);
-        operacao.TipoNegociacao.Should().Be(TipoNegociacao.Venda);
-        operacao.Opcao.Should().Be("OPCAO2");
-        operacao.Vencimento.Should().Be(vencimento.AddDays(10));
-        operacao.Strike.Should().Be(strike + 5m);
-        operacao.Quantidade.Should().Be(quantidade + 100);
-        operacao.Preco.Should().Be(preco + 1m);
-        operacao.Liquidacao.Should().Be(liquidacao + 0.01m);
-        operacao.Registro.Should().Be(registro + 0.02m);
-        operacao.Emolumentos.Should().Be(emolumentos + 0.01m);
-        operacao.Corretagem.Should().Be(corretagem + 2m);
-        operacao.Iss.Should().Be(iss + 0.1m);
+        operacao.Data.Should().Be(dataAlteracao);
+        operacao.TipoOpcao.Should().Be(tipoOpcaoAlteracao);
+        operacao.TipoNegociacao.Should().Be(tipoNegociacaoAlteracao);
+        operacao.Opcao.Should().Be(opcaoAlteracao);
+        operacao.Vencimento.Should().Be(vencimentoAlteracao);
+        operacao.Strike.Should().Be(strikeAlteracao);
+        operacao.Quantidade.Should().Be(quantidadeAlteracao);
+        operacao.Preco.Should().Be(precoAlteracao);
+        operacao.Liquidacao.Should().Be(liquidacaoAlteracao);
+        operacao.Registro.Should().Be(registroAlteracao);
+        operacao.Emolumentos.Should().Be(emolumentosAlteracao);
+        operacao.Corretagem.Should().Be(corretagemAlteracao);
+        operacao.Iss.Should().Be(issAlteracao);
         operacao.Encerramento.Should().Be(DateOnly.FromDateTime(DateTime.Today.AddDays(40)));
         operacao.Exercido.Should().BeTrue();
     }

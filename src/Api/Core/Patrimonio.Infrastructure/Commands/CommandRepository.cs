@@ -1,15 +1,15 @@
-﻿using Patrimonio.Application.Abstractions;
+﻿using Microsoft.EntityFrameworkCore;
+using Patrimonio.Application.Abstractions;
 using Patrimonio.Domain.Entities;
-using Patrimonio.Financas.Infrastructure.Persistence;
 
-namespace Patrimonio.Financas.Infrastructure.Common.Commands;
+namespace Patrimonio.Infrastructure.Commands;
 
 /// <summary>
 /// Implementa as operações de persistência comuns aos repositórios de comando.
 /// </summary>
 /// <typeparam name="TEntity">Tipo da entidade manipulada pelo repositório.</typeparam>
 /// <param name="context">Contexto de persistência do módulo financeiro.</param>
-internal abstract class CommandRepository<TEntity>(FinancasDbContext context)
+public abstract class CommandRepository<TEntity>(DbContext context)
     : ICommandRepository<TEntity> where TEntity : EntidadeBase
 {
     /// <inheritdoc/>
