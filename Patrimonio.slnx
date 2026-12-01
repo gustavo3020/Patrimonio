@@ -2,6 +2,7 @@
   <Folder Name="/Api/" />
   <Folder Name="/Api/Core/">
     <Project Path="src/Api/Core/Patrimonio.Api/Patrimonio.Api.csproj" Id="972845bc-b9ab-407c-b3b1-f9a61535c739" />
+    <Project Path="src/Api/Core/Patrimonio.Application/Patrimonio.Application.csproj" Id="ae6e123b-0d62-41a4-9893-cf29865d1391" />
     <Project Path="src/Api/Core/Patrimonio.Contracts/Patrimonio.Contracts.csproj" Id="0df1167a-0aea-4bd7-a86b-5723f708ddd5" />
     <Project Path="src/Api/Core/Patrimonio.Domain/Patrimonio.Domain.csproj" Id="d6726df7-d1fa-47f7-ae1d-2e87e4e5246b" />
   </Folder>
@@ -15,6 +16,7 @@
     <Project Path="src/Api/Financas/Patrimonio.Financas.SharedKernel/Patrimonio.Financas.SharedKernel.csproj" Id="17ead1af-afd5-42d0-b01c-791f2725eb5e" />
   </Folder>
   <Folder Name="/Api/Investimentos/">
+    <Project Path="src/Api/Investimentos/Patrimonio.Investimentos.Application/Patrimonio.Investimentos.Application.csproj" Id="2ba69cae-c781-4bf5-9743-1b70cf041960" />
     <Project Path="src/Api/Investimentos/Patrimonio.Investimentos.Contracts/Patrimonio.Investimentos.Contracts.csproj" Id="ac431666-9931-4f90-a44c-7a52e5ac5ed3" />
     <Project Path="src/Api/Investimentos/Patrimonio.Investimentos.Domain/Patrimonio.Investimentos.Domain.csproj" Id="054f9b7e-2a56-48de-82ca-4298f74dd7d0" />
     <Project Path="src/Api/Investimentos/Patrimonio.Investimentos.SharedKernel/Patrimonio.Investimentos.SharedKernel.csproj" Id="5e042c26-dcbe-4e5e-afe1-521bad2a6573" />

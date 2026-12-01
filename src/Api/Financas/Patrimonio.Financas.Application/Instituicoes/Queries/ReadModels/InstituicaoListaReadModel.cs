@@ -1,4 +1,4 @@
-﻿using Patrimonio.Financas.Application.Common.ReadModels;
+﻿using Patrimonio.Application.ReadModels;
 
 namespace Patrimonio.Financas.Application.Instituicoes.Queries.ReadModels;
 

@@ -1,5 +1,5 @@
-﻿using Patrimonio.Domain.Entities;
-using Patrimonio.Financas.Application.Common.Abstractions;
+﻿using Patrimonio.Application.Abstractions;
+using Patrimonio.Domain.Entities;
 using Patrimonio.Financas.Infrastructure.Persistence;
 
 namespace Patrimonio.Financas.Infrastructure.Common.Commands;

@@ -40,9 +40,7 @@ public sealed class OperacaoTests
             registro,
             emolumentos,
             corretagem,
-            iss,
-            null,
-            null);
+            iss);
 
         // Assert
         operacao.EstrategiaId.Should().Be(estrategiaId);
@@ -96,9 +94,7 @@ public sealed class OperacaoTests
             registro,
             emolumentos,
             corretagem,
-            iss,
-            null,
-            null);
+            iss);
 
         // Act
         operacao.Alterar(

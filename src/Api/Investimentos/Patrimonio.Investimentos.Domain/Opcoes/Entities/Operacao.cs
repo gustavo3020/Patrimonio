@@ -19,9 +19,7 @@ public sealed class Operacao : EntidadeBase
         decimal registro,
         decimal emolumentos,
         decimal corretagem,
-        decimal iss,
-        DateOnly? encerramento,
-        bool? exercido)
+        decimal iss)
     {
         EstrategiaId = estrategiaId;
         Data = data;
@@ -37,8 +35,6 @@ public sealed class Operacao : EntidadeBase
         Emolumentos = emolumentos;
         Corretagem = corretagem;
         Iss = iss;
-        Encerramento = encerramento;
-        Exercido = exercido;
     }
 
     private Operacao()
@@ -79,8 +75,6 @@ public sealed class Operacao : EntidadeBase
     /// <param name="emolumentos">Emolumentos.</param>
     /// <param name="corretagem">Corretagem.</param>
     /// <param name="iss">Imposto sobre serviços.</param>
-    /// <param name="encerramento">Data de encerramento.</param>
-    /// <param name="exercido">Indica se a opção foi exercida.</param>
     /// <returns>Instância da entidade Operacao.</returns>
     public static Operacao Criar(
         int estrategiaId,
@@ -96,9 +90,7 @@ public sealed class Operacao : EntidadeBase
         decimal registro,
         decimal emolumentos,
         decimal corretagem,
-        decimal iss,
-        DateOnly? encerramento,
-        bool? exercido)
+        decimal iss)
     {
         return new Operacao(
             estrategiaId,
@@ -114,9 +106,7 @@ public sealed class Operacao : EntidadeBase
             registro,
             emolumentos,
             corretagem,
-            iss,
-            encerramento,
-            exercido);
+            iss);
     }
 
     /// <summary>

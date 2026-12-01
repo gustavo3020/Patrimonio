@@ -1,4 +1,4 @@
-﻿namespace Patrimonio.Financas.Application.Common.ReadModels;
+﻿namespace Patrimonio.Application.ReadModels;
 
 /// <summary>
 /// Representa os dados comuns a todos os Read Models de leitura,

@@ -1,4 +1,4 @@
-﻿using Patrimonio.Financas.Application.Common.ReadModels;
+﻿using Patrimonio.Application.ReadModels;
 using Patrimonio.Financas.SharedKernel.Movimentacoes.Enums;
 
 namespace Patrimonio.Financas.Application.Movimentacoes.Queries.ReadModels;

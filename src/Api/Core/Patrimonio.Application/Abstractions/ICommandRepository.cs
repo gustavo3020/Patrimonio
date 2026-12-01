@@ -1,6 +1,6 @@
 ﻿using Patrimonio.Domain.Entities;
 
-namespace Patrimonio.Financas.Application.Common.Abstractions;
+namespace Patrimonio.Application.Abstractions;
 
 /// <summary>
 /// Define as operações de persistência comuns aos repositórios de comando.
