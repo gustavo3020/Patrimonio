@@ -9,7 +9,7 @@ namespace Patrimonio.Investimentos.Api.Opcoes.Controllers;
 /// Disponibiliza as operações de gerenciamento de operações.
 /// </summary>
 [ApiController]
-[Route("api/v1/financas/operacoes")]
+[Route("api/v1/investimentos/operacoes")]
 public sealed class OperacaoController(
     IOperacaoCommandService commandService,
     IOperacaoQueryService queryService) : ControllerBase
@@ -43,6 +43,7 @@ public sealed class OperacaoController(
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Criar(OperacaoCriacaoDto dto, CancellationToken cancellationToken)
     {
         var operacao = await commandService.CriarAsync(dto, cancellationToken);

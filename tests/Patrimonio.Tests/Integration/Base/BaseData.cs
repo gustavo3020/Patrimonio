@@ -3,6 +3,7 @@ using Patrimonio.Financas.Contracts.Categorias.Dtos;
 using Patrimonio.Financas.Contracts.Contas.Dtos;
 using Patrimonio.Financas.Contracts.Instituicoes.Dtos;
 using Patrimonio.Financas.Contracts.Movimentacoes.Dtos;
+using Patrimonio.Investimentos.Contracts.Opcoes.Dtos;
 
 namespace Patrimonio.Tests.Integration.Base;
 
@@ -18,4 +19,7 @@ internal sealed class BaseData
     public InstituicaoDetalheDto Instituicao { get; set; } = null!;
     public LancamentoDetalheDto Lancamento { get; set; } = null!;
     public MovimentacaoDetalheDto Movimentacao { get; set; } = null!;
+    public AtivoDetalheDto Ativo { get; set; } = null!;
+    public EstrategiaDetalheDto Estrategia { get; set; } = null!;
+    public OperacaoDetalheDto Operacao { get; set; } = null!;
 }

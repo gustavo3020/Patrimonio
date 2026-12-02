@@ -9,7 +9,7 @@ namespace Patrimonio.Investimentos.Api.Opcoes.Controllers;
 /// Disponibiliza as operações de gerenciamento de estratégias.
 /// </summary>
 [ApiController]
-[Route("api/v1/financas/estrategias")]
+[Route("api/v1/investimentos/estrategias")]
 public sealed class EstrategiaController(
     IEstrategiaCommandService commandService,
     IEstrategiaQueryService queryService) : ControllerBase
@@ -42,6 +42,7 @@ public sealed class EstrategiaController(
     /// </summary>
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Criar(EstrategiaCriacaoDto dto, CancellationToken cancellationToken)
     {
         var estrategia = await commandService.CriarAsync(dto, cancellationToken);
@@ -59,6 +60,7 @@ public sealed class EstrategiaController(
     [HttpPut("{estrategiaId:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Alterar(int estrategiaId, EstrategiaAlteracaoDto dto, CancellationToken cancellationToken)
     {
         await commandService.AlterarAsync(estrategiaId, dto, cancellationToken);

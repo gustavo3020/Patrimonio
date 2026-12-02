@@ -10,7 +10,8 @@ internal sealed class AtivoConstraintTranslator : IConstraintTranslator
 {
     private static readonly Dictionary<string, string> Messages = new()
     {
-        // Chaves devem ser adicionadas aqui
+        // Índices únicos
+        ["IX_Ativos_NomeNormalizado"] = "Já existe um ativo com esse nome."
     };
 
     /// <inheritdoc/>

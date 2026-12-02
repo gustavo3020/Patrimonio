@@ -9,7 +9,7 @@ namespace Patrimonio.Investimentos.Api.Opcoes.Controllers;
 /// Disponibiliza as operações de gerenciamento de ativos.
 /// </summary>
 [ApiController]
-[Route("api/v1/financas/ativos")]
+[Route("api/v1/investimentos/ativos")]
 public sealed class AtivoController(
     IAtivoCommandService commandService,
     IAtivoQueryService queryService) : ControllerBase

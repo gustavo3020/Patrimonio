@@ -4,12 +4,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Patrimonio.Financas.Infrastructure.Persistence;
+using Patrimonio.Investimentos.Infrastructure.Persistence;
 using Patrimonio.Tests.Integration.Base;
 using Patrimonio.Tests.Integration.Financas.Seeders.Cartoes;
 using Patrimonio.Tests.Integration.Financas.Seeders.Categorias;
 using Patrimonio.Tests.Integration.Financas.Seeders.Contas;
 using Patrimonio.Tests.Integration.Financas.Seeders.Instituicoes;
 using Patrimonio.Tests.Integration.Financas.Seeders.Movimentacoes;
+using Patrimonio.Tests.Integration.Investimentos.Seeders.Opcoes;
 using Testcontainers.PostgreSql;
 
 namespace Patrimonio.Tests.Integration.Config;
@@ -58,6 +60,9 @@ public sealed class IntegrationTestFactory : WebApplicationFactory<Program>, IAs
             services.AddScoped<InstituicaoSeeder>();
             services.AddScoped<LancamentoSeeder>();
             services.AddScoped<MovimentacaoSeeder>();
+            services.AddScoped<AtivoSeeder>();
+            services.AddScoped<EstrategiaSeeder>();
+            services.AddScoped<OperacaoSeeder>();
         });
     }
 
@@ -77,9 +82,11 @@ public sealed class IntegrationTestFactory : WebApplicationFactory<Program>, IAs
 
         using var scope = Services.CreateScope();
 
-        var context = scope.ServiceProvider.GetRequiredService<FinancasDbContext>();
+        var financasContext = scope.ServiceProvider.GetRequiredService<FinancasDbContext>();
+        var investimentosContext = scope.ServiceProvider.GetRequiredService<InvestimentosDbContext>();
 
-        await context.Database.MigrateAsync();
+        await financasContext.Database.MigrateAsync();
+        await investimentosContext.Database.MigrateAsync();
 
         BaseData = new BaseData();
 
@@ -90,6 +97,9 @@ public sealed class IntegrationTestFactory : WebApplicationFactory<Program>, IAs
         await scope.ServiceProvider.GetRequiredService<CartaoSeeder>().SeedAsync(BaseData);
         await scope.ServiceProvider.GetRequiredService<FaturaSeeder>().SeedAsync(BaseData);
         await scope.ServiceProvider.GetRequiredService<LancamentoSeeder>().SeedAsync(BaseData);
+        await scope.ServiceProvider.GetRequiredService<AtivoSeeder>().SeedAsync(BaseData);
+        await scope.ServiceProvider.GetRequiredService<EstrategiaSeeder>().SeedAsync(BaseData);
+        await scope.ServiceProvider.GetRequiredService<OperacaoSeeder>().SeedAsync(BaseData);
     }
 
     public override async ValueTask DisposeAsync()
