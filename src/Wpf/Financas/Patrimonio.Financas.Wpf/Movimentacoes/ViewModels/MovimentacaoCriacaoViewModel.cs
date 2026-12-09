@@ -3,9 +3,9 @@ using CommunityToolkit.Mvvm.Input;
 using Patrimonio.Contracts.Dtos;
 using Patrimonio.Financas.Contracts.Movimentacoes.Dtos;
 using Patrimonio.Financas.SharedKernel.Movimentacoes.Enums;
-using Patrimonio.Financas.Wpf.Common.Exceptions;
-using Patrimonio.Financas.Wpf.Common.ViewModels;
 using Patrimonio.Financas.Wpf.Movimentacoes.HttpClients;
+using Patrimonio.Wpf.Core.Exceptions;
+using Patrimonio.Wpf.Core.ViewModels;
 
 namespace Patrimonio.Financas.Wpf.Movimentacoes.ViewModels;
 

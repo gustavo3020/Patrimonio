@@ -1,0 +1,131 @@
+﻿<UserControl x:Class="Patrimonio.Investimentos.Wpf.Opcoes.Views.OperacaoFormView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"  
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"  
+             xmlns:vm="clr-namespace:Patrimonio.Investimentos.Wpf.Opcoes.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:OperacaoAlteracaoViewModel}">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, *, Auto">
+
+        <!-- Data e Vencimento -->
+        <Grid Grid.Row="0" ColumnDefinitions="*, *">
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Data"/>
+                <DatePicker SelectedDate="{Binding Data}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Vencimento"/>
+                <DatePicker SelectedDate="{Binding Vencimento}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- TipoOpcao e TipoNegociacao -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, *">
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Tipo"/>
+                <ComboBox ItemsSource="{Binding Source={x:Static vm:OperacaoAlteracaoViewModel.TiposOpcao}}"
+                          SelectedItem="{Binding TipoOpcao}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Compra/Venda"/>
+                <ComboBox ItemsSource="{Binding Source={x:Static vm:OperacaoAlteracaoViewModel.TiposNegociacao}}"
+                          SelectedItem="{Binding TipoNegociacao}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Opcao e Strike -->
+        <Grid Grid.Row="2" ColumnDefinitions="*, *">
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Opção"/>
+                <TextBox Text="{Binding Opcao}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Strike"/>
+                <TextBox Text="{Binding Strike}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Quantidade e Preco -->
+        <Grid Grid.Row="3" ColumnDefinitions="*, *">
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Quantidade"/>
+                <TextBox Text="{Binding Quantidade}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Preço"/>
+                <TextBox Text="{Binding Preco}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Liquidação e Registro -->
+        <Grid Grid.Row="4" ColumnDefinitions="*, *">
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Liquidação"/>
+                <TextBox Text="{Binding Liquidacao}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Registro"/>
+                <TextBox Text="{Binding Registro}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Emolumentos e Corretagem -->
+        <Grid Grid.Row="5" ColumnDefinitions="*, *">
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Emolumentos"/>
+                <TextBox Text="{Binding Emolumentos}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Corretagem"/>
+                <TextBox Text="{Binding Corretagem}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Iss e Encerramento -->
+        <Grid Grid.Row="6" ColumnDefinitions="*, *">
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Iss"/>
+                <TextBox Text="{Binding Iss}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Encerramento"/>
+                <DatePicker SelectedDate="{Binding Encerramento}"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Exercido -->
+        <Grid Grid.Row="7" ColumnDefinitions="*, *">
+
+            <StackPanel Grid.Column="0">
+                <CheckBox Content="Exercido" IsChecked="{Binding Exercido}" />
+            </StackPanel>
+
+        </Grid>
+
+        <!-- Espaço -->
+        <Grid Grid.Row="8"/>
+
+        <!-- Ações -->
+        <StackPanel Grid.Row="9" Style="{StaticResource ActionStackPanelStyle}">
+
+            <Button Content="Salvar" Command="{Binding SalvarCommand}"/>
+            <Button Content="Cancelar" Command="{Binding CancelarCommand}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

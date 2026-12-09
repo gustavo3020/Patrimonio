@@ -2,6 +2,7 @@
 using Patrimonio.Investimentos.Application.Opcoes.Queries.Abstractions;
 using Patrimonio.Investimentos.Application.Opcoes.Queries.ReadModels;
 using Patrimonio.Investimentos.Infrastructure.Persistence;
+using Patrimonio.Investimentos.SharedKernel.Opcoes.Enums;
 
 namespace Patrimonio.Investimentos.Infrastructure.Opcoes.Queries;
 
@@ -29,11 +30,33 @@ internal sealed class OperacaoQueryRepository(InvestimentosDbContext context) : 
                 Strike = o.Strike.Valor,
                 Quantidade = o.Quantidade,
                 Preco = o.Preco.Valor,
+                ValorBruto =
+                    o.TipoNegociacao == TipoNegociacao.Venda
+                        ? (o.Preco.Valor * o.Quantidade)
+                        : -(o.Preco.Valor * o.Quantidade),
                 Liquidacao = o.Liquidacao.Valor,
                 Registro = o.Registro.Valor,
                 Emolumentos = o.Emolumentos.Valor,
                 Corretagem = o.Corretagem.Valor,
                 Iss = o.Iss.Valor,
+                ValorLiquido =
+                    o.TipoNegociacao == TipoNegociacao.Venda
+                        ? (
+                            (o.Preco.Valor * o.Quantidade)
+                            - o.Liquidacao.Valor
+                            - o.Registro.Valor
+                            - o.Emolumentos.Valor
+                            - o.Corretagem.Valor
+                            - o.Iss.Valor
+                        )
+                        : (
+                            -(o.Preco.Valor * o.Quantidade)
+                            - o.Liquidacao.Valor
+                            - o.Registro.Valor
+                            - o.Emolumentos.Valor
+                            - o.Corretagem.Valor
+                            - o.Iss.Valor
+                        ),
                 Encerramento = o.Encerramento,
                 Exercido = o.Exercido,
                 DataCriacao = o.DataCriacao,

@@ -2,9 +2,9 @@
 using CommunityToolkit.Mvvm.Input;
 using Patrimonio.Contracts.Dtos;
 using Patrimonio.Financas.Contracts.Contas.Dtos;
-using Patrimonio.Financas.Wpf.Common.Exceptions;
-using Patrimonio.Financas.Wpf.Common.ViewModels;
 using Patrimonio.Financas.Wpf.Contas.HttpClients;
+using Patrimonio.Wpf.Core.Exceptions;
+using Patrimonio.Wpf.Core.ViewModels;
 
 namespace Patrimonio.Financas.Wpf.Contas.ViewModels;
 

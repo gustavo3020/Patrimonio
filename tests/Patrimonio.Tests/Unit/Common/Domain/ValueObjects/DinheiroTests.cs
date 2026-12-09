@@ -21,7 +21,6 @@ public sealed class DinheiroTests
 
     [Theory]
     [InlineData(-30)]
-    [InlineData(0)]
     [InlineData(150.756)]
     public void Criar_DeveLancarExcecao_QuandoValorInvalido(decimal valorInvalido)
     {

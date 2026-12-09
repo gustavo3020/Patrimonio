@@ -18,8 +18,8 @@ public sealed record Dinheiro
     /// </exception>
     public Dinheiro(decimal valor)
     {
-        if (valor <= 0)
-            throw new RegraDeNegocioException("O valor deve ser maior que zero.");
+        if (valor < 0)
+            throw new RegraDeNegocioException("O valor deve ser maior ou igual a zero.");
 
         if (decimal.Round(valor, 2) != valor)
             throw new RegraDeNegocioException("O valor deve possuir no máximo duas casas decimais.");

@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Patrimonio.Domain.Exceptions;
+using Patrimonio.Domain.ValueObjects;
 using Patrimonio.Investimentos.Application.Opcoes.Commands.Abstractions;
 using Patrimonio.Investimentos.Application.Opcoes.Mappers;
 using Patrimonio.Investimentos.Application.Opcoes.Queries.Abstractions;
@@ -22,7 +23,7 @@ internal sealed class EstrategiaCommandService(
     {
         logger.LogInformation("Criando estratégia.");
 
-        var entidade = Estrategia.Criar(dto.AtivoId, dto.DataInicio);
+        var entidade = Estrategia.Criar(dto.AtivoId, new Descricao(dto.Descricao), dto.DataInicio);
 
         commandRepository.Adicionar(entidade);
 
@@ -41,7 +42,7 @@ internal sealed class EstrategiaCommandService(
         var entidade = await commandRepository.ObterPorIdAsync(estrategiaId, cancellationToken)
             ?? throw new RecursoNaoEncontradoException($"Estratégia com Id {estrategiaId} não encontrada.");
 
-        entidade.Alterar(dto.AtivoId, dto.DataInicio);
+        entidade.Alterar(dto.AtivoId, new Descricao(dto.Descricao), dto.DataInicio);
 
         await commandRepository.SalvarAsync(cancellationToken);
     }

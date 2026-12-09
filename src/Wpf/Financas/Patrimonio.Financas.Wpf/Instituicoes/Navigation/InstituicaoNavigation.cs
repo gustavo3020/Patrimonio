@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Patrimonio.Financas.Wpf.Common.Navigation;
 using Patrimonio.Financas.Wpf.Instituicoes.ViewModels;
+using Patrimonio.Wpf.Core.Navigation;
 
 namespace Patrimonio.Financas.Wpf.Instituicoes.Navigation;
 

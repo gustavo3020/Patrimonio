@@ -1,9 +1,11 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Patrimonio.Infrastructure.Exceptions;
 using Patrimonio.Investimentos.Application.Opcoes.Commands.Abstractions;
+using Patrimonio.Investimentos.Application.Opcoes.Lookups.Abstractions;
 using Patrimonio.Investimentos.Application.Opcoes.Queries.Abstractions;
 using Patrimonio.Investimentos.Infrastructure.Opcoes.Commands;
 using Patrimonio.Investimentos.Infrastructure.Opcoes.Exceptions;
+using Patrimonio.Investimentos.Infrastructure.Opcoes.Lookups;
 using Patrimonio.Investimentos.Infrastructure.Opcoes.Queries;
 
 namespace Patrimonio.Investimentos.Infrastructure.Opcoes;
@@ -22,6 +24,7 @@ internal static class DependencyInjection
     {
         // Repositórios
         services.AddScoped<IAtivoCommandRepository, AtivoCommandRepository>()
+                .AddScoped<IAtivoLookupRepository, AtivoLookupRepository>()
                 .AddScoped<IAtivoQueryRepository, AtivoQueryRepository>()
                 .AddScoped<IEstrategiaCommandRepository, EstrategiaCommandRepository>()
                 .AddScoped<IEstrategiaQueryRepository, EstrategiaQueryRepository>()

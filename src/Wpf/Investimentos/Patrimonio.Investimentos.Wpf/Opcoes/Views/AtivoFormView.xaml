@@ -1,0 +1,39 @@
+﻿<UserControl x:Class="Patrimonio.Investimentos.Wpf.Opcoes.Views.AtivoFormView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"  
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"  
+             xmlns:vm="clr-namespace:Patrimonio.Investimentos.Wpf.Opcoes.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance vm:AtivoAlteracaoViewModel}">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <!-- Formulário -->
+        <Grid Grid.Row="0" RowDefinitions="Auto, *, Auto">
+
+            <!-- Nome e Ticker -->
+            <Grid Grid.Row="0" ColumnDefinitions="*, *">
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Nome"/>
+                    <TextBox Text="{Binding Nome}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Ticker"/>
+                    <TextBox Text="{Binding Ticker}"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Espaço -->
+        <Grid Grid.Row="1"/>
+
+        <!-- Ações -->
+        <StackPanel Grid.Row="2" Style="{StaticResource ActionStackPanelStyle}">
+            <Button Content="Salvar" Command="{Binding SalvarCommand}"/>
+            <Button Content="Cancelar" Command="{Binding CancelarCommand}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

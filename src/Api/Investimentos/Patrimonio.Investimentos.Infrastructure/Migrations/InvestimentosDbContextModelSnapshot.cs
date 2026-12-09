@@ -63,6 +63,17 @@ namespace Patrimonio.Investimentos.Infrastructure.Migrations
                     b.Property<DateOnly>("DataInicio")
                         .HasColumnType("date");
 
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Descricao", "Patrimonio.Investimentos.Domain.Opcoes.Entities.Estrategia.Descricao#Descricao", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<string>("Valor")
+                                .IsRequired()
+                                .HasMaxLength(500)
+                                .HasColumnType("character varying(500)")
+                                .HasColumnName("Descricao");
+                        });
+
                     b.HasKey("Id");
 
                     b.HasIndex("AtivoId");

@@ -1,0 +1,55 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:Patrimonio.Investimentos.Wpf.Opcoes.ViewModels"
+                    xmlns:views="clr-namespace:Patrimonio.Investimentos.Wpf.Opcoes.Views"
+                    xmlns:nav="clr-namespace:Patrimonio.Investimentos.Wpf.Opcoes.Navigation">
+
+    <DataTemplate DataType="{x:Type vm:AtivoAlteracaoViewModel}">
+        <views:AtivoFormView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:AtivoCriacaoViewModel}">
+        <views:AtivoFormView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:AtivoListaViewModel}">
+        <views:AtivoListaView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type nav:AtivoNavigation}">
+        <nav:AtivoNavigationView/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:EstrategiaAlteracaoViewModel}">
+        <views:EstrategiaFormView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:EstrategiaCriacaoViewModel}">
+        <views:EstrategiaFormView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:EstrategiaListaViewModel}">
+        <views:EstrategiaListaView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type nav:EstrategiaNavigation}">
+        <nav:EstrategiaNavigationView/>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:OperacaoAlteracaoViewModel}">
+        <views:OperacaoFormView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:OperacaoCriacaoViewModel}">
+        <views:OperacaoFormView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:OperacaoListaViewModel}">
+        <views:OperacaoListaView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type nav:OperacaoNavigation}">
+        <nav:OperacaoNavigationView/>
+    </DataTemplate>
+
+</ResourceDictionary>

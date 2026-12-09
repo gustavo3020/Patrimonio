@@ -2,6 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Patrimonio.Financas.Wpf;
+using Patrimonio.Investimentos.Wpf;
 using Patrimonio.Wpf.Navigation;
 using System.Windows;
 
@@ -31,6 +32,7 @@ public partial class App : Application
                 });
 
                 services.AddFinancasModule();
+                services.AddInvestimentosModule();
 
                 services.AddSingleton<AppNavigation>();
                 services.AddSingleton<MainWindow>();

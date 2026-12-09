@@ -7,6 +7,11 @@ namespace Patrimonio.Investimentos.Contracts.Opcoes.Dtos;
 /// </summary>
 public sealed record EstrategiaDetalheDto : LeituraDtoBase
 {
-    public required int AtivoId { get; init; }
+    // Dados próprios.
     public required DateOnly DataInicio { get; init; }
+    public required string Descricao { get; init; }
+
+    // Relacionamentos.
+    public required int AtivoId { get; init; }
+    public required string AtivoNome { get; init; }
 }

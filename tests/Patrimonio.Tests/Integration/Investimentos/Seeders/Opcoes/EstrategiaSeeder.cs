@@ -35,6 +35,7 @@ internal sealed class EstrategiaSeeder(
         return new EstrategiaCriacaoDto
         {
             AtivoId = ativoId,
+            Descricao = "Estratégia de Teste",
             DataInicio = new DateOnly(2026, 12, 15)
         };
     }

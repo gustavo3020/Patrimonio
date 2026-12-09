@@ -30,9 +30,13 @@
   </Folder>
   <Folder Name="/Wpf/" />
   <Folder Name="/Wpf/Core/">
+    <Project Path="src/Wpf/Core/Patrimonio.Wpf.Core/Patrimonio.Wpf.Core.csproj" Id="880ed629-a781-478d-aca8-94e7a85d3d0c" />
     <Project Path="src/Wpf/Core/Patrimonio.Wpf/Patrimonio.Wpf.csproj" Id="db2ff78e-4d06-4507-92b7-33e9f788a8d4" />
   </Folder>
   <Folder Name="/Wpf/Financas/">
     <Project Path="src/Wpf/Financas/Patrimonio.Financas.Wpf/Patrimonio.Financas.Wpf.csproj" Id="00025cc8-c38d-4746-bc4c-e5b0571f3aab" />
+  </Folder>
+  <Folder Name="/Wpf/Investimentos/">
+    <Project Path="src/Wpf/Investimentos/Patrimonio.Investimentos.Wpf/Patrimonio.Investimentos.Wpf.csproj" Id="1f1b1b1a-4d84-476c-915a-8c70bb506c7a" />
   </Folder>
 </Solution>

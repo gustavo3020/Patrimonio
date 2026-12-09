@@ -23,6 +23,7 @@ internal static class DependencyInjection
 
         // Estrategia
         services.AddScoped<IEstrategiaCommandService, EstrategiaCommandService>()
+                .AddScoped<IEstrategiaOpcoesCriacaoService, EstrategiaOpcoesCriacaoService>()
                 .AddScoped<IEstrategiaQueryService, EstrategiaQueryService>();
 
         // Operacao

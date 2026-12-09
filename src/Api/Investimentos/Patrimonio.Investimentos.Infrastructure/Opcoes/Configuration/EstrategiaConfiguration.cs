@@ -16,6 +16,14 @@ internal sealed class EstrategiaConfiguration : IEntityTypeConfiguration<Estrate
 
         builder.HasKey(e => e.Id);
 
+        builder.ComplexProperty(e => e.Descricao, descricao =>
+        {
+            descricao.Property(d => d.Valor)
+                     .HasColumnName("Descricao")
+                     .HasMaxLength(500)
+                     .IsRequired();
+        });
+
         builder.HasOne<Ativo>()
                .WithMany()
                .HasForeignKey(e => e.AtivoId)

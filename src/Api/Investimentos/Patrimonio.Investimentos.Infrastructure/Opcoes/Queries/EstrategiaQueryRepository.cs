@@ -2,6 +2,7 @@
 using Patrimonio.Investimentos.Application.Opcoes.Queries.Abstractions;
 using Patrimonio.Investimentos.Application.Opcoes.Queries.ReadModels;
 using Patrimonio.Investimentos.Infrastructure.Persistence;
+using Patrimonio.Investimentos.SharedKernel.Opcoes.Enums;
 
 namespace Patrimonio.Investimentos.Infrastructure.Opcoes.Queries;
 
@@ -11,23 +12,137 @@ namespace Patrimonio.Investimentos.Infrastructure.Opcoes.Queries;
 internal sealed class EstrategiaQueryRepository(InvestimentosDbContext context) : IEstrategiaQueryRepository
 {
     /// <inheritdoc/>
-    public async Task<IReadOnlyCollection<EstrategiaListaReadModel>> ListarAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyCollection<EstrategiaListaReadModel>> ListarAsync(
+        CancellationToken cancellationToken)
     {
         return await (
             from estrategia in context.Estrategias
+
             join ativo in context.Ativos
                 on estrategia.AtivoId equals ativo.Id
+
             select new EstrategiaListaReadModel
             {
                 Id = estrategia.Id,
+
                 AtivoId = estrategia.AtivoId,
-                AtivoNome = ativo.Nome.Valor,
+
+                AtivoNome = ativo.Ticker.Valor,
+
+                Descricao = estrategia.Descricao.Valor,
+
                 DataInicio = estrategia.DataInicio,
+
+                PremioRecebido = context.Operacoes
+                    .Where(o =>
+                        o.EstrategiaId == estrategia.Id &&
+                        o.TipoNegociacao == TipoNegociacao.Venda)
+                    .Select(o =>
+                        (decimal?)(
+                            (o.Preco.Valor * o.Quantidade)
+                            - o.Liquidacao.Valor
+                            - o.Registro.Valor
+                            - o.Emolumentos.Valor
+                            - o.Corretagem.Valor
+                            - o.Iss.Valor))
+                    .Sum() ?? 0m,
+
+                PremioPago = context.Operacoes
+                    .Where(o =>
+                        o.EstrategiaId == estrategia.Id &&
+                        o.TipoNegociacao == TipoNegociacao.Compra)
+                    .Select(o =>
+                        (decimal?)(
+                            (o.Preco.Valor * o.Quantidade)
+                            + o.Liquidacao.Valor
+                            + o.Registro.Valor
+                            + o.Emolumentos.Valor
+                            + o.Corretagem.Valor
+                            + o.Iss.Valor))
+                    .Sum() ?? 0m,
+
+                PremioLiquido =
+                    (
+                        context.Operacoes
+                            .Where(o =>
+                                o.EstrategiaId == estrategia.Id &&
+                                o.TipoNegociacao == TipoNegociacao.Venda)
+                            .Select(o =>
+                                (decimal?)(
+                                    (o.Preco.Valor * o.Quantidade)
+                                    - o.Liquidacao.Valor
+                                    - o.Registro.Valor
+                                    - o.Emolumentos.Valor
+                                    - o.Corretagem.Valor
+                                    - o.Iss.Valor))
+                            .Sum() ?? 0m
+                    )
+                    -
+                    (
+                        context.Operacoes
+                            .Where(o =>
+                                o.EstrategiaId == estrategia.Id &&
+                                o.TipoNegociacao == TipoNegociacao.Compra)
+                            .Select(o =>
+                                (decimal?)(
+                                    (o.Preco.Valor * o.Quantidade)
+                                    + o.Liquidacao.Valor
+                                    + o.Registro.Valor
+                                    + o.Emolumentos.Valor
+                                    + o.Corretagem.Valor
+                                    + o.Iss.Valor))
+                            .Sum() ?? 0m
+                    ),
+
+                PremioRecebidoAberto = context.Operacoes
+                    .Where(o =>
+                        o.EstrategiaId == estrategia.Id &&
+                        o.TipoNegociacao == TipoNegociacao.Venda &&
+                        o.Encerramento == null)
+                    .Select(o =>
+                        (decimal?)(
+                            (o.Preco.Valor * o.Quantidade)
+                            - o.Liquidacao.Valor
+                            - o.Registro.Valor
+                            - o.Emolumentos.Valor
+                            - o.Corretagem.Valor
+                            - o.Iss.Valor))
+                    .Sum() ?? 0m,
+
+                ResultadoFechado = context.Operacoes
+                    .Where(o =>
+                        o.EstrategiaId == estrategia.Id &&
+                        o.Encerramento != null)
+                    .Select(o =>
+                        (decimal?)(
+                            o.TipoNegociacao == TipoNegociacao.Venda
+                                ? (
+                                    (o.Preco.Valor * o.Quantidade)
+                                    - o.Liquidacao.Valor
+                                    - o.Registro.Valor
+                                    - o.Emolumentos.Valor
+                                    - o.Corretagem.Valor
+                                    - o.Iss.Valor
+                                )
+                                : -(
+                                    (o.Preco.Valor * o.Quantidade)
+                                    + o.Liquidacao.Valor
+                                    + o.Registro.Valor
+                                    + o.Emolumentos.Valor
+                                    + o.Corretagem.Valor
+                                    + o.Iss.Valor
+                                )))
+                    .Sum() ?? 0m,
+
+                QuantidadeOperacoes = context.Operacoes
+                    .Count(o => o.EstrategiaId == estrategia.Id),
+
                 DataCriacao = estrategia.DataCriacao,
+
                 DataAlteracao = estrategia.DataAlteracao
             })
             .AsNoTracking()
-            .OrderByDescending(f => f.DataInicio)
+            .OrderByDescending(x => x.DataInicio)
             .ToListAsync(cancellationToken);
     }
 
@@ -44,6 +159,7 @@ internal sealed class EstrategiaQueryRepository(InvestimentosDbContext context) 
                 Id = estrategia.Id,
                 AtivoId = estrategia.AtivoId,
                 AtivoNome = ativo.Nome.Valor,
+                Descricao = estrategia.Descricao.Valor,
                 DataInicio = estrategia.DataInicio,
                 DataCriacao = estrategia.DataCriacao,
                 DataAlteracao = estrategia.DataAlteracao

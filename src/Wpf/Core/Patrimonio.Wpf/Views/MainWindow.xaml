@@ -23,9 +23,15 @@
 
             <!-- Barra lateral -->
             <Border Grid.Column="0" Style="{StaticResource RightBorderStyle}">
-                <Expander Header="Finanças" IsExpanded="False">
-                    <ContentControl Content="{Binding FinancasNavigation.Menu}" />
-                </Expander>
+                <StackPanel>
+                    <Expander Header="Finanças" IsExpanded="False">
+                        <ContentControl Content="{Binding FinancasNavigation.Menu}" />
+                    </Expander>
+
+                    <Expander Header="Investimentos" IsExpanded="False">
+                        <ContentControl Content="{Binding InvestimentosNavigation.Menu}" />
+                    </Expander>
+                </StackPanel>
             </Border>
 
             <!-- Conteúdo -->

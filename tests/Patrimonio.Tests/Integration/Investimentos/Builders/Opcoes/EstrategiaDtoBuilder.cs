@@ -9,6 +9,7 @@ internal static class EstrategiaDtoBuilder
         return new EstrategiaCriacaoDto
         {
             AtivoId = ativoId,
+            Descricao = "Descrição da Estratégia",
             DataInicio = new DateOnly(2026, 12, 01)
         };
     }
@@ -18,6 +19,7 @@ internal static class EstrategiaDtoBuilder
         return new EstrategiaAlteracaoDto
         {
             AtivoId = ativoId,
+            Descricao = "Nova Descrição da Estratégia",
             DataInicio = new DateOnly(2026, 12, 01)
         };
     }

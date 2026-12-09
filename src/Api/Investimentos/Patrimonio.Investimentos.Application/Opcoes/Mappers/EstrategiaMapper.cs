@@ -14,7 +14,15 @@ internal static class EstrategiaMapper
         {
             Id = estrategia.Id,
             AtivoId = estrategia.AtivoId,
+            AtivoNome = estrategia.AtivoNome,
+            Descricao = estrategia.Descricao,
             DataInicio = estrategia.DataInicio,
+            PremioRecebido = estrategia.PremioRecebido,
+            PremioPago = estrategia.PremioPago,
+            PremioLiquido = estrategia.PremioLiquido,
+            PremioRecebidoAberto = estrategia.PremioRecebidoAberto,
+            ResultadoFechado = estrategia.ResultadoFechado,
+            QuantidadeOperacoes = estrategia.QuantidadeOperacoes,
             DataCriacao = estrategia.DataCriacao,
             DataAlteracao = estrategia.DataAlteracao
         };
@@ -26,6 +34,8 @@ internal static class EstrategiaMapper
         {
             Id = estrategia.Id,
             AtivoId = estrategia.AtivoId,
+            AtivoNome = estrategia.AtivoNome,
+            Descricao = estrategia.Descricao,
             DataInicio = estrategia.DataInicio,
             DataCriacao = estrategia.DataCriacao,
             DataAlteracao = estrategia.DataAlteracao

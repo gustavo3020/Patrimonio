@@ -4,8 +4,8 @@ using Patrimonio.Contracts.Dtos;
 using Patrimonio.Financas.Contracts.Cartoes.Dtos;
 using Patrimonio.Financas.SharedKernel.Cartoes.Enums;
 using Patrimonio.Financas.Wpf.Cartoes.HttpClients;
-using Patrimonio.Financas.Wpf.Common.Exceptions;
-using Patrimonio.Financas.Wpf.Common.ViewModels;
+using Patrimonio.Wpf.Core.Exceptions;
+using Patrimonio.Wpf.Core.ViewModels;
 
 namespace Patrimonio.Financas.Wpf.Cartoes.ViewModels;
 
