@@ -1,4 +1,4 @@
-﻿using Patrimonio.Financas.Contracts.Common.Dtos;
+﻿using Patrimonio.Contracts.Dtos;
 using Patrimonio.Financas.SharedKernel.Cartoes.Enums;
 
 namespace Patrimonio.Financas.Contracts.Cartoes.Dtos;

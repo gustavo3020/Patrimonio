@@ -7,6 +7,7 @@
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml"/>
 
                 <ResourceDictionary Source="pack://application:,,,/Patrimonio.Financas.Wpf;component/FinancasViewTemplates.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Patrimonio.Investimentos.Wpf;component/InvestimentosViewTemplates.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

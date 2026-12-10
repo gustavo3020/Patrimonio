@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Patrimonio.Financas.Domain.Exceptions;
+using Patrimonio.Domain.Exceptions;
 
 namespace Patrimonio.Api.Exceptions;
 

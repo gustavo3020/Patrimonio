@@ -1,6 +1,6 @@
 ﻿using Patrimonio.Financas.Contracts.Contas.Dtos;
 using Patrimonio.Financas.Contracts.Contas.Services;
-using Patrimonio.Financas.Wpf.Common.Http;
+using Patrimonio.Wpf.Core.Http;
 using System.Net.Http;
 using System.Net.Http.Json;
 

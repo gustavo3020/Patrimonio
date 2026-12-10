@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Patrimonio.Financas.Wpf.Common.Http;
 using Patrimonio.Financas.Wpf.Instituicoes.HttpClients;
 using Patrimonio.Financas.Wpf.Instituicoes.Navigation;
 using Patrimonio.Financas.Wpf.Instituicoes.ViewModels;
+using Patrimonio.Wpf.Core.Http;
 
 namespace Patrimonio.Financas.Wpf.Instituicoes;
 

@@ -1,4 +1,4 @@
-﻿using Patrimonio.Financas.Application.Common.Abstractions;
+﻿using Patrimonio.Application.Abstractions;
 using Patrimonio.Financas.Domain.Categorias.Entities;
 
 namespace Patrimonio.Financas.Application.Categorias.Commands.Abstractions;

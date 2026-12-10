@@ -1,4 +1,4 @@
-﻿using Patrimonio.Financas.Domain.Common.ValueObjects;
+﻿using Patrimonio.Domain.ValueObjects;
 
 namespace Patrimonio.Financas.Domain.Cartoes.ValueObjects;
 

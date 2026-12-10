@@ -7,6 +7,9 @@ services:
   postgres:
     image: postgres:17
 
+    ports:
+      - "5433:5432"
+
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
@@ -32,7 +35,7 @@ services:
   # ============================================================
 
   migrator:
-    image: patrimonio-financas-migrator
+    image: patrimonio-migrator
 
     build:
       context: .

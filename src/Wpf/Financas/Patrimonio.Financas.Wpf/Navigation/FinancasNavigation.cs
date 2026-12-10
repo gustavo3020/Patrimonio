@@ -1,10 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using Patrimonio.Financas.Wpf.Cartoes.Navigation;
 using Patrimonio.Financas.Wpf.Categorias.Navigation;
-using Patrimonio.Financas.Wpf.Common.Navigation;
 using Patrimonio.Financas.Wpf.Contas.Navigation;
 using Patrimonio.Financas.Wpf.Instituicoes.Navigation;
 using Patrimonio.Financas.Wpf.Movimentacoes.Navigation;
+using Patrimonio.Wpf.Core.Navigation;
 using System.Windows.Controls;
 
 namespace Patrimonio.Financas.Wpf.Navigation;

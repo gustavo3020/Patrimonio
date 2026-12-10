@@ -2,7 +2,7 @@
 using Patrimonio.Financas.Wpf.Cartoes.HttpClients;
 using Patrimonio.Financas.Wpf.Cartoes.Navigation;
 using Patrimonio.Financas.Wpf.Cartoes.ViewModels;
-using Patrimonio.Financas.Wpf.Common.Http;
+using Patrimonio.Wpf.Core.Http;
 
 namespace Patrimonio.Financas.Wpf.Cartoes;
 

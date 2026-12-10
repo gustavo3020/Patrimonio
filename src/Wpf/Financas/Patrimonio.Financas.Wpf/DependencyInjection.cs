@@ -1,13 +1,13 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Patrimonio.Financas.Wpf.Cartoes;
 using Patrimonio.Financas.Wpf.Categorias;
-using Patrimonio.Financas.Wpf.Common.Dialogs;
-using Patrimonio.Financas.Wpf.Common.Exceptions;
-using Patrimonio.Financas.Wpf.Common.Http;
 using Patrimonio.Financas.Wpf.Contas;
 using Patrimonio.Financas.Wpf.Instituicoes;
 using Patrimonio.Financas.Wpf.Movimentacoes;
 using Patrimonio.Financas.Wpf.Navigation;
+using Patrimonio.Wpf.Core.Dialogs;
+using Patrimonio.Wpf.Core.Exceptions;
+using Patrimonio.Wpf.Core.Http;
 
 namespace Patrimonio.Financas.Wpf;
 

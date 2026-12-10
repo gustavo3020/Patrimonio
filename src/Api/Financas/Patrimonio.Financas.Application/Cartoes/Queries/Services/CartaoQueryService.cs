@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Logging;
+using Patrimonio.Domain.Exceptions;
 using Patrimonio.Financas.Application.Cartoes.Mappers;
 using Patrimonio.Financas.Application.Cartoes.Queries.Abstractions;
 using Patrimonio.Financas.Contracts.Cartoes.Dtos;
 using Patrimonio.Financas.Contracts.Cartoes.Services;
-using Patrimonio.Financas.Domain.Exceptions;
 
 namespace Patrimonio.Financas.Application.Cartoes.Queries.Services;
 
@@ -19,9 +19,9 @@ internal sealed class CartaoQueryService(
     {
         logger.LogInformation("Listando cartões.");
 
-        var movimentacoes = await queryRepository.ListarAsync(cancellationToken);
+        var cartoes = await queryRepository.ListarAsync(cancellationToken);
 
-        return [.. movimentacoes.Select(CartaoMapper.Mapear)];
+        return [.. cartoes.Select(CartaoMapper.Mapear)];
     }
 
     /// <inheritdoc />
@@ -29,9 +29,9 @@ internal sealed class CartaoQueryService(
     {
         logger.LogInformation("Obtendo cartão por ID {CartaoId}.", cartaoId);
 
-        var movimentacao = await queryRepository.ObterPorIdAsync(cartaoId, cancellationToken)
+        var cartao = await queryRepository.ObterPorIdAsync(cartaoId, cancellationToken)
             ?? throw new RecursoNaoEncontradoException($"Cartão com Id {cartaoId} não encontrado.");
 
-        return CartaoMapper.Mapear(movimentacao);
+        return CartaoMapper.Mapear(cartao);
     }
 }

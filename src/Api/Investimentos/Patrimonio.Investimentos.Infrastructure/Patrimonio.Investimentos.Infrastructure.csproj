@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Patrimonio.Infrastructure\Patrimonio.Infrastructure.csproj" />
+    <ProjectReference Include="..\Patrimonio.Investimentos.Application\Patrimonio.Investimentos.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<Folder Include="Persistence\Migrations\" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<InternalsVisibleTo Include="Patrimonio.Tests" />
+	<InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+	<InternalsVisibleTo Include="Patrimonio.Migrator" />
+  </ItemGroup>
+	
+</Project>

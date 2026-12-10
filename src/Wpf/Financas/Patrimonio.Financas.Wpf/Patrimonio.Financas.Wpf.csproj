@@ -8,13 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.11" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.11" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\..\..\Api\Financas\Patrimonio.Financas.Contracts\Patrimonio.Financas.Contracts.csproj" />
+    <ProjectReference Include="..\..\Core\Patrimonio.Wpf.Core\Patrimonio.Wpf.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

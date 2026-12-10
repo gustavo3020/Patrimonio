@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Patrimonio.Application\Patrimonio.Application.csproj" />
+    <ProjectReference Include="..\Patrimonio.Investimentos.Contracts\Patrimonio.Investimentos.Contracts.csproj" />
+    <ProjectReference Include="..\Patrimonio.Investimentos.Domain\Patrimonio.Investimentos.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

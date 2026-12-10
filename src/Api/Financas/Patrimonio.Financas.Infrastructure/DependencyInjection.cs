@@ -1,15 +1,15 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Patrimonio.Financas.Domain.Exceptions;
+using Patrimonio.Domain.Exceptions;
 using Patrimonio.Financas.Infrastructure.Cartoes;
 using Patrimonio.Financas.Infrastructure.Categorias;
-using Patrimonio.Financas.Infrastructure.Common.Exceptions;
 using Patrimonio.Financas.Infrastructure.Contas;
 using Patrimonio.Financas.Infrastructure.Instituicoes;
 using Patrimonio.Financas.Infrastructure.Movimentacoes;
 using Patrimonio.Financas.Infrastructure.Persistence;
-using Patrimonio.Financas.Infrastructure.Persistence.Interceptors;
+using Patrimonio.Infrastructure.Exceptions;
+using Patrimonio.Infrastructure.Persistence.Interceptors;
 
 namespace Patrimonio.Financas.Infrastructure;
 

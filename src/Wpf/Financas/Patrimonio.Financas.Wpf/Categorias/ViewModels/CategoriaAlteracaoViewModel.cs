@@ -2,8 +2,8 @@
 using CommunityToolkit.Mvvm.Input;
 using Patrimonio.Financas.Contracts.Categorias.Dtos;
 using Patrimonio.Financas.Wpf.Categorias.HttpClients;
-using Patrimonio.Financas.Wpf.Common.Exceptions;
-using Patrimonio.Financas.Wpf.Common.ViewModels;
+using Patrimonio.Wpf.Core.Exceptions;
+using Patrimonio.Wpf.Core.ViewModels;
 
 namespace Patrimonio.Financas.Wpf.Categorias.ViewModels;
 

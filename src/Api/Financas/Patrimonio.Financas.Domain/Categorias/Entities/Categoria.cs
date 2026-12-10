@@ -1,5 +1,5 @@
-﻿using Patrimonio.Financas.Domain.Common.Entities;
-using Patrimonio.Financas.Domain.Common.ValueObjects;
+﻿using Patrimonio.Domain.Entities;
+using Patrimonio.Domain.ValueObjects;
 
 namespace Patrimonio.Financas.Domain.Categorias.Entities;
 

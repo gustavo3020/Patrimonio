@@ -1,5 +1,6 @@
 using Patrimonio.Api.Exceptions;
 using Patrimonio.Financas.Api;
+using Patrimonio.Investimentos.Api;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -11,6 +12,7 @@ builder.Host.UseSerilog((context, configuration) =>
 });
 
 builder.Services.AddFinancasModule(builder.Configuration);
+builder.Services.AddInvestimentosModule(builder.Configuration);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

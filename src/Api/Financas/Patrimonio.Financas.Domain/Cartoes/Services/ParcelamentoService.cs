@@ -1,4 +1,4 @@
-﻿using Patrimonio.Financas.Domain.Exceptions;
+﻿using Patrimonio.Domain.Exceptions;
 
 namespace Patrimonio.Financas.Domain.Cartoes.Services;
 
