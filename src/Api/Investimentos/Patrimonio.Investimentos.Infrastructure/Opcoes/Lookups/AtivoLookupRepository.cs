@@ -17,11 +17,11 @@ internal sealed class AtivoLookupRepository(
     {
         return await context.Ativos
             .AsNoTracking()
-            .OrderBy(a => a.Nome.Valor)
+            .OrderBy(a => a.Ticker.Valor)
             .Select(a => new AtivoOpcaoReadModel
             {
                 Id = a.Id,
-                Nome = a.Nome.Valor
+                Nome = a.Ticker.Valor
             })
             .ToListAsync(cancellationToken);
     }

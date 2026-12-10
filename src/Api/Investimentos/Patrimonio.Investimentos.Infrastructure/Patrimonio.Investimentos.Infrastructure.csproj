@@ -11,14 +11,14 @@
     <ProjectReference Include="..\Patrimonio.Investimentos.Application\Patrimonio.Investimentos.Application.csproj" />
   </ItemGroup>
 
-	<ItemGroup>
-	<InternalsVisibleTo Include="Patrimonio.Tests" />
-	<InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
-	<InternalsVisibleTo Include="Patrimonio.Investimentos.Migrator" />
+  <ItemGroup>
+	<Folder Include="Persistence\Migrations\" />
   </ItemGroup>
 
-	<ItemGroup>
-	  <Folder Include="Persistence\Migrations\" />
-	</ItemGroup>
+  <ItemGroup>
+	<InternalsVisibleTo Include="Patrimonio.Tests" />
+	<InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+	<InternalsVisibleTo Include="Patrimonio.Migrator" />
+  </ItemGroup>
 	
 </Project>
