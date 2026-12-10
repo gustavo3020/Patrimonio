@@ -37,6 +37,9 @@
     <Compile Update="Opcoes\Views\EstrategiaListaView.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Opcoes\Views\OperacaoFechamentoView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Opcoes\Views\OperacaoFormView.xaml.cs">
       <SubType>Code</SubType>
     </Compile>

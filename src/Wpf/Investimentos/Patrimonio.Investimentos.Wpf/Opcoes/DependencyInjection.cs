@@ -32,6 +32,7 @@ internal static class DependencyInjection
         services.AddTransient<EstrategiaListaViewModel>();
         services.AddTransient<OperacaoAlteracaoViewModel>();
         services.AddTransient<OperacaoCriacaoViewModel>();
+        services.AddTransient<OperacaoFechamentoViewModel>();
         services.AddTransient<OperacaoListaViewModel>();
 
         // Navigation

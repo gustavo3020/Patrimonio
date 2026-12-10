@@ -29,4 +29,12 @@ public interface IOperacaoCommandService
     /// <param name="operacaoId">Identificador da operação que será excluída.</param>
     /// <param name="cancellationToken">Token utilizado para cancelar a operação.</param>
     Task ExcluirAsync(int operacaoId, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Fecha uma operação existente.
+    /// </summary>
+    /// <param name="operacaoId">Identificador da operação que será fechada.</param>
+    /// <param name="dto">Dados do fechamento.</param>
+    /// <param name="cancellationToken">Token utilizado para cancelar a operação.</param>
+    Task<OperacaoDetalheDto> FecharAsync(int operacaoId, OperacaoFechamentoDto dto, CancellationToken cancellationToken);
 }

@@ -9,5 +9,11 @@ internal static class OperacaoEndpoints
     /// Obtém a rota base para as operações de operações.
     /// </summary>
     public const string Base = "api/v1/investimentos/operacoes";
-    public static string Listar(int estrategiaId) => $"{Base}?estrategiaId={estrategiaId}";
+    public static string Listar(int? estrategiaId)
+    {
+        return estrategiaId.HasValue
+            ? $"{Base}?estrategiaId={estrategiaId.Value}"
+            : Base;
+    }
+    public static string Fechar(int operacaoId) => $"{Base}/{operacaoId}/fechar";
 }

@@ -19,7 +19,7 @@ public sealed class OperacaoController(
     /// </summary>
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status200OK)]
-    public async Task<IActionResult> Listar(int estrategiaId, CancellationToken cancellationToken)
+    public async Task<IActionResult> Listar(int? estrategiaId, CancellationToken cancellationToken)
     {
         var operacoes = await queryService.ListarAsync(estrategiaId, cancellationToken);
         return Ok(operacoes);
@@ -78,5 +78,17 @@ public sealed class OperacaoController(
     {
         await commandService.ExcluirAsync(operacaoId, cancellationToken);
         return NoContent();
+    }
+
+    /// <summary>
+    /// Fecha uma operação existente.
+    /// </summary>
+    [HttpPost("{operacaoId:int}/fechar")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Fechar(int operacaoId, OperacaoFechamentoDto dto, CancellationToken cancellationToken)
+    {
+        var operacaoFechada = await commandService.FecharAsync(operacaoId, dto, cancellationToken);
+        return Ok(operacaoFechada);
     }
 }

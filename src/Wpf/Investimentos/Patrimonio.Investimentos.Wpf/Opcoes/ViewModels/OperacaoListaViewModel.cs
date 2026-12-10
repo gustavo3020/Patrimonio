@@ -31,7 +31,7 @@ internal sealed partial class OperacaoListaViewModel(
     [ObservableProperty]
     public partial ObservableCollection<OperacaoListaDto> Operacoes { get; set; } = [];
 
-    private Func<CancellationToken, Task> _voltar = _ => Task.CompletedTask;
+    private Func<CancellationToken, Task>? _voltar = _ => Task.CompletedTask;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(AbrirAlteracaoCommand))]
@@ -42,16 +42,19 @@ internal sealed partial class OperacaoListaViewModel(
         Selecionado != null &&
         !Carregando;
 
+    private bool VoltarHabilitado =>
+        _voltar != null &&
+        !Carregando;
+
     /// <summary>
     /// Carrega os operações disponíveis.
     /// </summary>
     /// <param name="voltar">Função de callback utilizada para retornar à tela anterior.</param>
     /// <param name="estrategiaId">Identificador da estrategia cujos operações devem ser recuperados.</param>
-    /// <param name="dataVencimento">Data de vencimento da estrategia relacionada.</param>
     /// <param name="cancellationToken">Token utilizado para cancelar a operação.</param>
     public async Task InicializarAsync(
-        Func<CancellationToken, Task> voltar,
-        int estrategiaId,
+        Func<CancellationToken, Task>? voltar,
+        int? estrategiaId,
         CancellationToken cancellationToken)
     {
         try
@@ -73,8 +76,11 @@ internal sealed partial class OperacaoListaViewModel(
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(VoltarHabilitado))]
     private void AbrirCriacao() => navigation.AbrirCriacao();
+
+    [RelayCommand(CanExecute = nameof(AlterarHabilitado))]
+    private void FecharOperacao() => navigation.FecharOperacao(Selecionado!.Id);
 
     [RelayCommand(CanExecute = nameof(AlterarHabilitado))]
     private async Task AbrirAlteracaoAsync(CancellationToken cancellationToken)
@@ -107,9 +113,9 @@ internal sealed partial class OperacaoListaViewModel(
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(VoltarHabilitado))]
     private async Task VoltarAsync(CancellationToken cancellationToken)
     {
-        await _voltar(cancellationToken);
+        await _voltar!(cancellationToken);
     }
 }

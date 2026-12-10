@@ -44,6 +44,10 @@
         <views:OperacaoFormView />
     </DataTemplate>
 
+    <DataTemplate DataType="{x:Type vm:OperacaoFechamentoViewModel}">
+        <views:OperacaoFechamentoView />
+    </DataTemplate>
+
     <DataTemplate DataType="{x:Type vm:OperacaoListaViewModel}">
         <views:OperacaoListaView />
     </DataTemplate>

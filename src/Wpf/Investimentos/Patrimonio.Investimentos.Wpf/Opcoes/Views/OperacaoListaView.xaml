@@ -27,6 +27,9 @@
                   SelectedItem="{Binding Selecionado}">
             <DataGrid.ContextMenu>
                 <ContextMenu>
+                    <MenuItem Header="Fechar"
+                              Command="{Binding FecharOperacaoCommand}"
+                              CommandParameter="{Binding PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                     <MenuItem Header="Alterar"
                               Command="{Binding AbrirAlteracaoCommand}"
                               CommandParameter="{Binding PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>

@@ -15,7 +15,7 @@ internal sealed class OperacaoQueryService(
     ILogger<OperacaoQueryService> logger) : IOperacaoQueryService
 {
     /// <inheritdoc />
-    public async Task<IReadOnlyCollection<OperacaoListaDto>> ListarAsync(int estrategiaId, CancellationToken cancellationToken)
+    public async Task<IReadOnlyCollection<OperacaoListaDto>> ListarAsync(int? estrategiaId, CancellationToken cancellationToken)
     {
         logger.LogInformation("Listando operações para a estratégia ID {EstrategiaId}.", estrategiaId);
 

@@ -13,7 +13,7 @@ public interface IOperacaoQueryService
     /// <param name="estrategiaId">Identificador da estratégia cujas operações devem ser recuperadas.</param>
     /// <param name="cancellationToken">Token utilizado para cancelar a operação.</param>
     /// <returns>Uma coleção com as operações encontradas.</returns>
-    Task<IReadOnlyCollection<OperacaoListaDto>> ListarAsync(int estrategiaId, CancellationToken cancellationToken);
+    Task<IReadOnlyCollection<OperacaoListaDto>> ListarAsync(int? estrategiaId, CancellationToken cancellationToken);
 
     /// <summary>
     /// Retorna uma operação pelo seu identificador.

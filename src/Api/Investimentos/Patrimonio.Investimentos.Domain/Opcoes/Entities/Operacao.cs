@@ -20,7 +20,9 @@ public sealed class Operacao : EntidadeBase
         Dinheiro registro,
         Dinheiro emolumentos,
         Dinheiro corretagem,
-        Dinheiro iss)
+        Dinheiro iss,
+        DateOnly? encerramento,
+        bool? exercido)
     {
         EstrategiaId = estrategiaId;
         Data = data;
@@ -36,6 +38,8 @@ public sealed class Operacao : EntidadeBase
         Emolumentos = emolumentos;
         Corretagem = corretagem;
         Iss = iss;
+        Encerramento = encerramento;
+        Exercido = exercido;
     }
 
     private Operacao()
@@ -94,7 +98,9 @@ public sealed class Operacao : EntidadeBase
         Dinheiro registro,
         Dinheiro emolumentos,
         Dinheiro corretagem,
-        Dinheiro iss)
+        Dinheiro iss,
+        DateOnly? encerramento = null,
+        bool? exercido = null)
     {
         return new Operacao(
             estrategiaId,
@@ -110,7 +116,9 @@ public sealed class Operacao : EntidadeBase
             registro,
             emolumentos,
             corretagem,
-            iss);
+            iss,
+            encerramento,
+            exercido);
     }
 
     /// <summary>
@@ -162,6 +170,17 @@ public sealed class Operacao : EntidadeBase
         Corretagem = corretagem;
         Iss = iss;
         Encerramento = encerramento;
+        Exercido = exercido;
+    }
+
+    /// <summary>
+    /// Fecha a operação.
+    /// </summary>
+    /// <param name="data">Data da operação.</param>
+    /// <param name="exercido">Indica se a opção foi exercida.</param>
+    public void Fechar(DateOnly data, bool exercido)
+    {
+        Encerramento = data;
         Exercido = exercido;
     }
 }

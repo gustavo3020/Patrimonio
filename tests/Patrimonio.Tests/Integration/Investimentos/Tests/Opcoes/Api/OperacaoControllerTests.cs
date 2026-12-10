@@ -170,4 +170,36 @@ public sealed class OperacaoControllerTests(IntegrationTestFactory factory)
 
         resposta.StatusCode.Should().Be(HttpStatusCode.NotFound);
     }
+
+    // ============================================================================
+    // POST /api/v1/investimentos/operacoes/{operacaoId}/fechar
+    // ============================================================================
+
+    [Fact]
+    public async Task Fechar_DeveRetornarOk_QuandoDadosValidos()
+    {
+        var dto = OperacaoDtoBuilder.Fechar();
+
+        var operacao = await OperacaoFixture.CriarAsync(Factory);
+
+        var resposta = await Client.PostAsJsonAsync(
+            $"{RotaBase}/{operacao.Id}/fechar",
+            dto,
+            TestContext.Current.CancellationToken);
+
+        resposta.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [Fact]
+    public async Task Fechar_DeveRetornarNotFound_QuandoOperacaoInexistente()
+    {
+        var dto = OperacaoDtoBuilder.Fechar();
+
+        var resposta = await Client.PostAsJsonAsync(
+            $"{RotaBase}/{int.MaxValue}/fechar",
+            dto,
+            TestContext.Current.CancellationToken);
+
+        resposta.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
 }

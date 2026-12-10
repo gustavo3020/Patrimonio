@@ -147,4 +147,50 @@ public sealed class OperacaoTests
         operacao.Encerramento.Should().Be(DateOnly.FromDateTime(DateTime.Today.AddDays(40)));
         operacao.Exercido.Should().BeTrue();
     }
+
+    [Fact]
+    public void Fechar_DeveFecharOperacao_QuandoDadosValidos()
+    {
+        // Arrange
+        var estrategiaId = 1;
+        var data = DateOnly.FromDateTime(DateTime.Today);
+        var tipoOpcao = TipoOpcao.Call;
+        var tipoNegociacao = TipoNegociacao.Compra;
+        var opcao = "OPCAO";
+        var vencimento = DateOnly.FromDateTime(DateTime.Today.AddDays(30));
+        var strike = new Dinheiro(50m);
+        var quantidade = 100;
+        var preco = new Dinheiro(2m);
+        var liquidacao = new Dinheiro(0.02m);
+        var registro = new Dinheiro(0.05m);
+        var emolumentos = new Dinheiro(0.02m);
+        var corretagem = new Dinheiro(4m);
+        var iss = new Dinheiro(0.5m);
+
+        var dataFechamento = data.AddDays(1);
+        var exercido = false;
+
+        var operacao = Operacao.Criar(
+            estrategiaId,
+            data,
+            tipoOpcao,
+            tipoNegociacao,
+            opcao,
+            vencimento,
+            strike,
+            quantidade,
+            preco,
+            liquidacao,
+            registro,
+            emolumentos,
+            corretagem,
+            iss);
+
+        // Act
+        operacao.Fechar(dataFechamento, exercido);
+
+        // Assert
+        operacao.Encerramento.Should().Be(dataFechamento);
+        operacao.Exercido.Should().Be(exercido);
+    }
 }

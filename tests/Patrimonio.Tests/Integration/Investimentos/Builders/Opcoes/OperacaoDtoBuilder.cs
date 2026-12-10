@@ -47,4 +47,19 @@ internal static class OperacaoDtoBuilder
             Exercido = false
         };
     }
+
+    public static OperacaoFechamentoDto Fechar()
+    {
+        return new OperacaoFechamentoDto
+        {
+            DataEncerramento = new DateOnly(2026, 12, 02),
+            Preco = 4.50m,
+            Liquidacao = 0.80m,
+            Registro = 1.60m,
+            Emolumentos = 0.80m,
+            Corretagem = 4.50m,
+            Iss = 0.40m,
+            Exercido = false
+        };
+    }
 }

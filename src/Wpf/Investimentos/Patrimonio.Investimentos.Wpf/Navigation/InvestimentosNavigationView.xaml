@@ -14,5 +14,8 @@
         <Button Content="Estratégias"
                 Style="{StaticResource MenuButtonStyle}"
                 Command="{Binding AbrirEstrategiasCommand}"/>
+        <Button Content="Operações"
+                Style="{StaticResource MenuButtonStyle}"
+                Command="{Binding AbrirOperacoesCommand}"/>
     </StackPanel>
 </UserControl>

@@ -13,12 +13,18 @@ internal sealed class OperacaoQueryRepository(InvestimentosDbContext context) : 
 {
     /// <inheritdoc/>
     public async Task<IReadOnlyCollection<OperacaoListaReadModel>> ListarAsync(
-        int estrategiaId,
+        int? estrategiaId,
         CancellationToken cancellationToken)
     {
-        return await context.Operacoes
-            .AsNoTracking()
-            .Where(o => o.EstrategiaId == estrategiaId)
+        var query = context.Operacoes
+            .AsNoTracking();
+
+        if (estrategiaId.HasValue)
+        {
+            query = query.Where(o => o.EstrategiaId == estrategiaId.Value);
+        }
+
+        return await query
             .Select(o => new OperacaoListaReadModel
             {
                 Id = o.Id,

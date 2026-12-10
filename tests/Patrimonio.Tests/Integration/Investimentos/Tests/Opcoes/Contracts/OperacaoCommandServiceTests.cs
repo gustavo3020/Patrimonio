@@ -141,4 +141,45 @@ public sealed class OperacaoCommandServiceTests(IntegrationTestFactory factory)
 
         await acao.Should().ThrowAsync<RecursoNaoEncontradoException>();
     }
+
+    // ============================================================================
+    // FecharAsync
+    // ============================================================================
+
+    [Fact]
+    public async Task FecharAsync_DeveFecharOperacao_QuandoDadosValidos()
+    {
+        using var scope = CreateScope();
+        var command = scope.ServiceProvider.GetRequiredService<IOperacaoCommandService>();
+
+        var operacao = await OperacaoFixture.CriarAsync(Factory);
+        var dto = OperacaoDtoBuilder.Fechar();
+
+        var fechado = await command.FecharAsync(operacao.Id, dto, TestContext.Current.CancellationToken);
+
+        fechado.Should().NotBeNull();
+        fechado.Preco.Should().Be(dto.Preco);
+        fechado.Liquidacao.Should().Be(dto.Liquidacao);
+        fechado.Registro.Should().Be(dto.Registro);
+        fechado.Emolumentos.Should().Be(dto.Emolumentos);
+        fechado.Corretagem.Should().Be(dto.Corretagem);
+        fechado.Iss.Should().Be(dto.Iss);
+        fechado.Encerramento.Should().Be(dto.DataEncerramento);
+        fechado.Exercido.Should().Be(dto.Exercido);
+    }
+
+    [Fact]
+    public async Task FecharAsync_DeveLancarExcecao_QuandoOperacaoInexistente()
+    {
+        using var scope = CreateScope();
+        var command = scope.ServiceProvider.GetRequiredService<IOperacaoCommandService>();
+        var dto = OperacaoDtoBuilder.Fechar();
+
+        var acao = () => command.FecharAsync(
+            int.MaxValue,
+            dto,
+            TestContext.Current.CancellationToken);
+
+        await acao.Should().ThrowAsync<RecursoNaoEncontradoException>();
+    }
 }

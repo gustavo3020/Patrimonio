@@ -7,6 +7,7 @@ using Patrimonio.Investimentos.Application.Opcoes.Queries.Abstractions;
 using Patrimonio.Investimentos.Contracts.Opcoes.Dtos;
 using Patrimonio.Investimentos.Contracts.Opcoes.Services;
 using Patrimonio.Investimentos.Domain.Opcoes.Entities;
+using Patrimonio.Investimentos.SharedKernel.Opcoes.Enums;
 
 namespace Patrimonio.Investimentos.Application.Opcoes.Commands.Services;
 
@@ -87,5 +88,50 @@ internal sealed class OperacaoCommandService(
         commandRepository.Remover(entidade);
 
         await commandRepository.SalvarAsync(cancellationToken);
+    }
+
+    /// <inheritdoc />
+    public async Task<OperacaoDetalheDto> FecharAsync(
+        int operacaoId,
+        OperacaoFechamentoDto dto,
+        CancellationToken cancellationToken)
+    {
+        logger.LogInformation("Fechando operação {OperacaoId}.", operacaoId);
+
+        var entidade = await commandRepository.ObterPorIdAsync(operacaoId, cancellationToken)
+            ?? throw new RecursoNaoEncontradoException($"Operação com Id {operacaoId} não encontrada.");
+
+        entidade.Fechar(dto.DataEncerramento, dto.Exercido);
+
+        var tipoNegociacaoFechamento =
+            entidade.TipoNegociacao == TipoNegociacao.Venda
+                ? TipoNegociacao.Compra
+                : TipoNegociacao.Venda;
+
+        var novaOperacao = Operacao.Criar(
+            entidade.EstrategiaId,
+            dto.DataEncerramento,
+            entidade.TipoOpcao,
+            tipoNegociacaoFechamento,
+            entidade.Opcao,
+            entidade.Vencimento,
+            entidade.Strike,
+            entidade.Quantidade,
+            new Dinheiro(dto.Preco),
+            new Dinheiro(dto.Liquidacao),
+            new Dinheiro(dto.Registro),
+            new Dinheiro(dto.Emolumentos),
+            new Dinheiro(dto.Corretagem),
+            new Dinheiro(dto.Iss),
+            dto.DataEncerramento,
+            dto.Exercido);
+
+        commandRepository.Adicionar(novaOperacao);
+
+        await commandRepository.SalvarAsync(cancellationToken);
+
+        var entidadeDetalhe = await queryRepository.ObterPorIdAsync(novaOperacao.Id, cancellationToken);
+
+        return OperacaoMapper.Mapear(entidadeDetalhe!);
     }
 }

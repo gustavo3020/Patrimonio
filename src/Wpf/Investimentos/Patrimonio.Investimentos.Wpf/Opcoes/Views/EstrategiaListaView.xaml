@@ -39,6 +39,7 @@
             </DataGrid.ContextMenu>
 
             <DataGrid.InputBindings>
+                <MouseBinding Gesture="LeftDoubleClick" Command="{Binding AbrirOperacoesCommand}"/>
                 <KeyBinding Key="Delete" Command="{Binding ExcluirCommand}" />
             </DataGrid.InputBindings>
             

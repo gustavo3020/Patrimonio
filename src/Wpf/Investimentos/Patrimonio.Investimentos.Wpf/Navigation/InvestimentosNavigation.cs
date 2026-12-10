@@ -10,7 +10,8 @@ namespace Patrimonio.Investimentos.Wpf.Navigation;
 /// </summary>
 public sealed partial class InvestimentosNavigation(
     AtivoNavigation ativoNavigation,
-    EstrategiaNavigation estrategiaNavigation) : NavigationBase
+    EstrategiaNavigation estrategiaNavigation,
+    OperacaoNavigation operacaoNavigation) : NavigationBase
 {
     public UserControl? Menu { get; private set; }
 
@@ -39,5 +40,18 @@ public sealed partial class InvestimentosNavigation(
         await estrategiaNavigation.AbrirListaAsync(cancellationToken);
 
         ConteudoAtual = estrategiaNavigation;
+    }
+
+    /// <summary>
+    /// Abre a funcionalidade de operações.
+    /// </summary>
+    [RelayCommand]
+    private async Task AbrirOperacoes(CancellationToken cancellationToken)
+    {
+        operacaoNavigation.Limpar();
+
+        await operacaoNavigation.AbrirListaAsync(cancellationToken);
+
+        ConteudoAtual = operacaoNavigation;
     }
 }
