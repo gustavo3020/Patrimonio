@@ -1,6 +1,6 @@
-﻿using Patrimonio.Financas.Application.Categorias.Lookups.Abstractions;
+﻿using Patrimonio.Contracts.Dtos;
+using Patrimonio.Financas.Application.Categorias.Lookups.Abstractions;
 using Patrimonio.Financas.Application.Contas.Lookups.Abstractions;
-using Patrimonio.Financas.Contracts.Common.Dtos;
 using Patrimonio.Financas.Contracts.Movimentacoes.Dtos;
 using Patrimonio.Financas.Contracts.Movimentacoes.Services;
 

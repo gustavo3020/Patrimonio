@@ -1,7 +1,7 @@
 ﻿using Patrimonio.Financas.Application.Categorias.Commands.Abstractions;
 using Patrimonio.Financas.Domain.Categorias.Entities;
-using Patrimonio.Financas.Infrastructure.Common.Commands;
 using Patrimonio.Financas.Infrastructure.Persistence;
+using Patrimonio.Infrastructure.Commands;
 
 namespace Patrimonio.Financas.Infrastructure.Categorias.Commands;
 

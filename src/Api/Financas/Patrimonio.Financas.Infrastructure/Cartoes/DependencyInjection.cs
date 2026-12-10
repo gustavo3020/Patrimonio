@@ -6,7 +6,7 @@ using Patrimonio.Financas.Infrastructure.Cartoes.Commands;
 using Patrimonio.Financas.Infrastructure.Cartoes.Exceptions;
 using Patrimonio.Financas.Infrastructure.Cartoes.Lookups;
 using Patrimonio.Financas.Infrastructure.Cartoes.Queries;
-using Patrimonio.Financas.Infrastructure.Common.Exceptions;
+using Patrimonio.Infrastructure.Exceptions;
 
 namespace Patrimonio.Financas.Infrastructure.Cartoes;
 

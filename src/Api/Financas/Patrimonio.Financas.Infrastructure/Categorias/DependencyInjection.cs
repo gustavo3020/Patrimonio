@@ -6,7 +6,7 @@ using Patrimonio.Financas.Infrastructure.Categorias.Commands;
 using Patrimonio.Financas.Infrastructure.Categorias.Exceptions;
 using Patrimonio.Financas.Infrastructure.Categorias.Lookups;
 using Patrimonio.Financas.Infrastructure.Categorias.Queries;
-using Patrimonio.Financas.Infrastructure.Common.Exceptions;
+using Patrimonio.Infrastructure.Exceptions;
 
 namespace Patrimonio.Financas.Infrastructure.Categorias;
 

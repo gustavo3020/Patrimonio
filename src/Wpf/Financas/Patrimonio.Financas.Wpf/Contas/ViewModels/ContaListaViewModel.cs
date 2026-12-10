@@ -1,11 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Patrimonio.Financas.Contracts.Contas.Dtos;
-using Patrimonio.Financas.Wpf.Common.Dialogs;
-using Patrimonio.Financas.Wpf.Common.Exceptions;
-using Patrimonio.Financas.Wpf.Common.ViewModels;
 using Patrimonio.Financas.Wpf.Contas.HttpClients;
 using Patrimonio.Financas.Wpf.Contas.Navigation;
+using Patrimonio.Wpf.Core.Dialogs;
+using Patrimonio.Wpf.Core.Exceptions;
+using Patrimonio.Wpf.Core.ViewModels;
 using System.Collections.ObjectModel;
 
 namespace Patrimonio.Financas.Wpf.Contas.ViewModels;

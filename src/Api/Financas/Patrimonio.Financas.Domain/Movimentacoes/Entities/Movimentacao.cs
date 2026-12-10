@@ -1,6 +1,6 @@
-﻿using Patrimonio.Financas.Domain.Common.Entities;
-using Patrimonio.Financas.Domain.Common.ValueObjects;
-using Patrimonio.Financas.Domain.Exceptions;
+﻿using Patrimonio.Domain.Entities;
+using Patrimonio.Domain.Exceptions;
+using Patrimonio.Domain.ValueObjects;
 using Patrimonio.Financas.SharedKernel.Movimentacoes.Enums;
 
 namespace Patrimonio.Financas.Domain.Movimentacoes.Entities;

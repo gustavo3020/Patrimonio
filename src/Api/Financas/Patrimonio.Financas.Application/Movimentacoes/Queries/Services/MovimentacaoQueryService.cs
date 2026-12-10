@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Logging;
+using Patrimonio.Domain.Exceptions;
 using Patrimonio.Financas.Application.Movimentacoes.Mappers;
 using Patrimonio.Financas.Application.Movimentacoes.Queries.Abstractions;
 using Patrimonio.Financas.Contracts.Movimentacoes.Dtos;
 using Patrimonio.Financas.Contracts.Movimentacoes.Services;
-using Patrimonio.Financas.Domain.Exceptions;
 
 namespace Patrimonio.Financas.Application.Movimentacoes.Queries.Services;
 

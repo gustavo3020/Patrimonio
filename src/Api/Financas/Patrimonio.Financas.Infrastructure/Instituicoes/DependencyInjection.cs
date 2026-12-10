@@ -2,11 +2,11 @@
 using Patrimonio.Financas.Application.Instituicoes.Commands.Abstractions;
 using Patrimonio.Financas.Application.Instituicoes.Lookups.Abstractions;
 using Patrimonio.Financas.Application.Instituicoes.Queries.Abstractions;
-using Patrimonio.Financas.Infrastructure.Common.Exceptions;
 using Patrimonio.Financas.Infrastructure.Instituicoes.Commands;
 using Patrimonio.Financas.Infrastructure.Instituicoes.Exceptions;
 using Patrimonio.Financas.Infrastructure.Instituicoes.Lookups;
 using Patrimonio.Financas.Infrastructure.Instituicoes.Queries;
+using Patrimonio.Infrastructure.Exceptions;
 
 namespace Patrimonio.Financas.Infrastructure.Instituicoes;
 

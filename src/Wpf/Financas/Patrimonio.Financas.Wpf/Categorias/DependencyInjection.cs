@@ -2,7 +2,7 @@
 using Patrimonio.Financas.Wpf.Categorias.HttpClients;
 using Patrimonio.Financas.Wpf.Categorias.Navigation;
 using Patrimonio.Financas.Wpf.Categorias.ViewModels;
-using Patrimonio.Financas.Wpf.Common.Http;
+using Patrimonio.Wpf.Core.Http;
 
 namespace Patrimonio.Financas.Wpf.Categorias;
 

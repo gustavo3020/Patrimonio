@@ -1,4 +1,4 @@
-﻿using Patrimonio.Financas.Contracts.Common.Dtos;
+﻿using Patrimonio.Contracts.Dtos;
 
 namespace Patrimonio.Financas.Contracts.Contas.Dtos;
 

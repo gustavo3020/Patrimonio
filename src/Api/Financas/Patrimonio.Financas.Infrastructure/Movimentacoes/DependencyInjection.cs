@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Patrimonio.Financas.Application.Movimentacoes.Commands.Abstractions;
 using Patrimonio.Financas.Application.Movimentacoes.Queries.Abstractions;
-using Patrimonio.Financas.Infrastructure.Common.Exceptions;
 using Patrimonio.Financas.Infrastructure.Movimentacoes.Commands;
 using Patrimonio.Financas.Infrastructure.Movimentacoes.Exceptions;
 using Patrimonio.Financas.Infrastructure.Movimentacoes.Queries;
+using Patrimonio.Infrastructure.Exceptions;
 
 namespace Patrimonio.Financas.Infrastructure.Movimentacoes;
 

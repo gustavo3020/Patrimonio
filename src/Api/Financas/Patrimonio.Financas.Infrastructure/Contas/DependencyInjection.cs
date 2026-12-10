@@ -2,11 +2,11 @@
 using Patrimonio.Financas.Application.Contas.Commands.Abstractions;
 using Patrimonio.Financas.Application.Contas.Lookups.Abstractions;
 using Patrimonio.Financas.Application.Contas.Queries.Abstractions;
-using Patrimonio.Financas.Infrastructure.Common.Exceptions;
 using Patrimonio.Financas.Infrastructure.Contas.Commands;
 using Patrimonio.Financas.Infrastructure.Contas.Exceptions;
 using Patrimonio.Financas.Infrastructure.Contas.Lookups;
 using Patrimonio.Financas.Infrastructure.Contas.Queries;
+using Patrimonio.Infrastructure.Exceptions;
 
 namespace Patrimonio.Financas.Infrastructure.Contas;
 

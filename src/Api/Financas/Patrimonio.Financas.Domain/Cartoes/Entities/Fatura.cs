@@ -1,5 +1,5 @@
-﻿using Patrimonio.Financas.Domain.Common.Entities;
-using Patrimonio.Financas.Domain.Exceptions;
+﻿using Patrimonio.Domain.Entities;
+using Patrimonio.Domain.Exceptions;
 using Patrimonio.Financas.SharedKernel.Cartoes.Enums;
 
 namespace Patrimonio.Financas.Domain.Cartoes.Entities;
